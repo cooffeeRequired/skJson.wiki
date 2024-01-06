@@ -1,0 +1,1 @@
+> Continue to [https://github.com/SkJsonTeam/skJson/wiki/Serialization](@Serializtion)
