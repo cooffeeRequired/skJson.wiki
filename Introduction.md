@@ -103,4 +103,3 @@ JSON can hold arrays of values (both unindexed and indexed, the so-called hash),
 >        set {_json} to json from text "{'A': 1, 'B': 1, 'C': 1}"
 >        send test({_json}, 3, 1)  
 > ```
-<button name="button" onclick="http://www.google.com">Click me</button>
