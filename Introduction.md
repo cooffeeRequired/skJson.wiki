@@ -38,7 +38,7 @@ JSON can hold arrays of values (both unindexed and indexed, the so-called hash),
 
 ### How can I use SkJson?
 #### new json
-> The very basic syntax here is to create a Json, and that's relatively easy, let's say we create a new **`Command`** in a Script. In addition, I'll mention here that we can *cheat* a little bit because instead of `Skript escape` we can use, for example, `"{'Key': 'Value'}"` with Script escape `"{""Key": ""Value""}"`, also SkJson has the ability to fix a corrupted Json say from forgetting quotes for some key in the object `"{Key: ""Value""}"` SkJson thanks to the GSON library can even load such a corrupted Json correctly.\
+> The very basic syntax here is to create a Json, and that's relatively easy, let's say we create a new **`Command`** in a Script. In addition, I'll mention here that we can *cheat* a little bit because instead of `Skript escape` we can use, for example, `"{'Key': 'Value'}"` with Script escape `"{""Key": ""Value""}"`, also SkJson has the ability to fix a corrupted Json say from forgetting quotes for some key in the object `"{Key: ""Value""}"` SkJson thanks to the GSON library can even load such a corrupted Json correctly.
 > 
 > Now we will see how to create Json from Text and other sources.
 > ```applescript
@@ -63,6 +63,76 @@ JSON can hold arrays of values (both unindexed and indexed, the so-called hash),
 >       # Website
 >       set {_json} to json from website file "https://support.oneskyapp.com/hc/en-us/article_attachments/202761627"      
 > ```
+
+#### Changing (SET/REMOVE/REMOVE ALL)
+The changes are made using syntax. Here is an example of all of them.
+
+```applescript
+# {_d} = Delimiter from your config.yml (skjson_getdelim())
+
+
+local function jsonPayload() :: json:
+    return json from text "[1, {'list': [true]}]"
+
+local function jsonObjectPayload() :: json:
+    return json from text "{data: {key: 'test key'}, list: [{inner: {}}]}"
+
+local function testArrayListADD(json: json, d: string) :: boolean:
+    add "[]" to json array in {_json}
+    add swords to json array "2" in {_json}
+    return true if "[1,{""list"":[true]},[{""=="":""org.bukkit.inventory.ItemStack"",""v"":3465,""type"":""WOODEN_SWORD""},{""=="":""org.bukkit.inventory.ItemStack"",""v"":3465,""type"":""STONE_SWORD""},{""=="":""org.bukkit.inventory.ItemStack"",""v"":3465,""type"":""GOLDEN_SWORD""},{""=="":""org.bukkit.inventory.ItemStack"",""v"":3465,""type"":""IRON_SWORD""},{""=="":""org.bukkit.inventory.ItemStack"",""v"":3465,""type"":""DIAMOND_SWORD""},{""=="":""org.bukkit.inventory.ItemStack"",""v"":3465,""type"":""NETHERITE_SWORD""}]]" is "%{_json}%"
+
+
+local function testArrayListREMOVE(json: json, d: string) :: boolean:
+    add "Hello true" to json list in {_json}
+    remove values 1 and "Hello true" of json list from {_json}
+    add "A" to json list in {_json}
+    remove 2nd element of json list from {_json}
+    add diamond sword to json list "0%{_d}%list" in {_json}
+    add diamond axe to json list "0%{_d}%list" in {_json}
+    remove diamond axe of json list "0%{_d}%list" from {_json}
+    return true if "[{""list"":[true,{""=="":""org.bukkit.inventory.ItemStack"",""v"":3465,""type"":""DIAMOND_SWORD""}]}]" is "%{_json}%"
+
+
+local function testObjectSET(json: json, d: string) :: boolean:
+	# {data: {key: 'test key'}, list: [{inner: {}}]}
+	set value of json object "data%{_d}%key" in {_json} to "new test key"
+	ann({_json}, "After set value - new test key")
+	set key of json object "data%{_d}%key" in {_json} to "test key"
+	ann({_json}, "After set key - test key")
+	set value of json object "list[0]%{_d}%inner" in {_json} to false
+	ann({_json}, "After set value - false")
+	set key of json object "list[0]%{_d}%inner" in {_json} to "inner-false"
+	ann({_json}, "After set key - inner-false")
+	set value of json object "data" in {_json} to false
+	ann({_json}, "After set value - false")
+	set key of json object "list" in {_json} to "array"
+	ann({_json}, "After set key - array")
+	set value of json object "this-a test-what i need to <>-_%{_d}%data" in {_json} to iron sword
+	ann({_json}, "After set value - iron sword")
+	return true if "{""data"":false,""array"":[{""inner-false"":false}],""this-a test-what i need to <>-_"":{""data"":{""=="":""org.bukkit.inventory.ItemStack"",""v"":3465,""type"":""IRON_SWORD""}}}" is "%{_json}%"
+
+local function testObjectREMOVE(json: json, d: string) :: boolean:
+	# {data: {key: 'test key'}, list: [{inner: {}}]}
+	remove key "inner" of json object "list[0]" from {_json}
+	remove key "list" of json object from {_json}
+	remove value "test key" of json object "data" from {_json}
+	return true if "{""data"":{}}" is "%{_json}%"
+
+
+local function testREMOVEALL(json: json, d: string) :: boolean:
+	# {data: {key: 'test key'}, list: [{inner: {}}]}
+	set value of json object "data%{_d}%key2" in {_json} to "new test key"
+	set value of json object "data%{_d}%key3" in {_json} to "new test key"
+	set value of json object "root-key" in {_json} to "new test key"
+	remove all "new test key" of json object "data" from {_json}
+	remove all "new test key" of json object from {_json}
+	set value of json object "array[0]%{_d}%root" in {_json} to "new test key"
+	remove all "new test key" of json list "array[0]" from {_json}
+	# {'data':{'key':'test key'},'list':[{'inner':{}}],'array':[{}]}
+	return true if "{""data"":{""key"":""test key""},""list"":[{""inner"":{}}],""array"":[{}]}" is "%{_json}%"
+
+```
 
 #### value/values (Looping)
 > The basic methodology has always been to use mapping, but that is no longer needed here.
