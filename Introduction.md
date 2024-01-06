@@ -65,7 +65,7 @@ JSON can hold arrays of values (both unindexed and indexed, the so-called hash),
 > ```
 
 #### value/values (Looping)
-> Zakladní metodikou vždy bylo použivaní tzv. mappingu ale to zde již není potřeba.
+> The basic methodology has always been to use mapping, but that is no longer needed here.
 > ```applescript
 > command values:
 >   trigger:
@@ -83,4 +83,23 @@ JSON can hold arrays of values (both unindexed and indexed, the so-called hash),
 >       set {_json} to json from "{'A': false, 'V': true, 'Something': {}, 'array': [true, false, null]}"
 >       set {_value} to value 'A' of {_json}
 >       # {_value} = false       
+> ```
+
+#### type of json / counts / isEmpty
+> Suppose we want to find out what type of json we have stored in variable..., or also how many identical elements our json contains
+> ```applescript
+> command checkJson:
+>   trigger:
+>       set {_json} to json from text "{'A': 1, 'B': 1, 'C': 1}"
+>       send test({_json}, 3, 1)
+>
+>local function test(input: json, maxSameElements: number, value: object) :: bolean:
+>    if json element {_input} isn't empty:
+>        if type of {_input} is json object:
+>            if {_input} has value {_value}:
+>                set {_same} to number of value {_value} in {_json}
+>                if {_same} <= {maxSameElements}:
+>                    return true
+>
+>    return false         
 > ```
