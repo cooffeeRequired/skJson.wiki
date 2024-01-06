@@ -9,8 +9,8 @@
 
 ## We will have 5 Sections here:
 > Getting started [@introduction](https://github.com/SkJsonTeam/skJson/wiki/Introduction) \
-> Serialization and Deserialization of Object `(Script | Bukkit)` [@Serialization](https://github.com/SkJsonTeam/skJson/wiki/Serialization)\
+> Serialization and Deserialization of Object `(Skript | Bukkit)` [@Serialization](https://github.com/SkJsonTeam/skJson/wiki/Serialization)\
 > Working with web requests [@WebRequests](https://github.com/SkJsonTeam/skJson/wiki/WebRequests)\
 > Working with files [@Files](https://github.com/SkJsonTeam/skJson/wiki/Files)\
-> Also mapping and formatting `Json` to `ScriptVar` and vice versa. [@Mapping](https://github.com/SkJsonTeam/skJson/wiki/Mapping)\
+> Also mapping and formatting `Json` to `SkriptVar` and vice versa. [@Mapping](https://github.com/SkJsonTeam/skJson/wiki/Mapping)\
 > And lastly, we'll talk about `cache` [@Cache](https://github.com/SkJsonTeam/skJson/wiki/Cache)
