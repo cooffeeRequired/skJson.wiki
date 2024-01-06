@@ -20,7 +20,7 @@
 > ```
 > ### 2. Async
 > * Allows us to run an `asynchronous` request to the web and again this request will be run in the background but the difference is that the data from this request will not be available immediately but will be available only when the request is completed.As in the previous example in the `save` section we will perform the pairing the response content will be saved to `{-content}` and others values what we describe before. However, here we have a change. Let's take a look at it. In addition we have `save incorrect response (boolean)`, `lenient (boolean)`, `headers (string|json)`, `content (string|json)`.
-if it is not in the `save` section it means that it is the data we set for `request`, i.e. what we want to send to the given `URL`, also `save incorect response` allows us to store also corrupted json or response that is not json type at all, for example `HTML, YML` and so on. Last but not least, `lenient` allows us to automatically fix corrupted json either in the `save` section and the `content` value or in our `contet` for the request
+if it is not in the `save` section it means that it is the data we set for `request`, i.e. what we want to send to the given `URL`, also `save incorect response` allows us to store also corrupted json or response that is not json type at all, for example `HTML, YML` and so on. Last but not least, `lenient` allows us to automatically fix corrupted json either in the `save` section and the `content` value or in our `content` for the request
 > 
 > ```applescript
 > on script load:
