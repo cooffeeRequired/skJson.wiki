@@ -125,7 +125,7 @@
 >     # Correct
 >     set {_json} to json from "{'Location': %json from location(0,0,0)%, 'Test': true}"
 >     send {_json}
->     # {_json} = {"Location":{"==":"org.bukkit.Location","yaw":0.0,"world":"world",> "x":0.0,"y":0.0,"z":0.0,"pitch":0.0},"Test":true}
+>     # {_json} = {"Location":{"==":"org.bukkit.Location","yaw":0.0,"world":"world", "x":0.0,"y":0.0,"z":0.0,"pitch":0.0},"Test":true}
 > 
 >     # Now we will get the location from the Json back to Object
 >     set {_loc} to value "Location" of {_json}
@@ -133,4 +133,3 @@
 > ```
 > 
 > And that's it for the data serialization... It's simple. Let's move on
-> 
