@@ -45,31 +45,31 @@ if it is not in the `save` section it means that it is the data we set for `requ
 > What is Webhooks => Webhook is a web address (URL) that you can set in the administration and the system sends messages / data to this address according to the selected rules. In the webhook settings you define the URL, the data format and the event to which the data is sent. The system takes care of the rest.
 > ### 1. Discord
 > * For discord we can send files, embeds, we have available settings 
-> * * `header (string|json)`
-> * * `attachment | attachments`
-> * * * If it is an `attachment` then only one file can be attached! but if it's `attachments` we can attach as many files as we want using key: value
-> * * * * `1: ./test.sk`
-> * * * * `2: ./test2.sk` 
-> * * `data (nested format)`
-> * * * `username (string)` 
-> * * * `avatar-url (string)`
-> * * * `tts (boolean)` 
-> * * * `content (string ! Cannot be null, shall be empty)`
-> * * * `embed (nested format)`
-> * * * * `id (int|null|auto)` 
-> * * * * `fields (string-json)`
-> * * * * `title (string)`
-> * * * * `thumbnail (nested json | json)`
-> * * * * `color (hex color. e.g. ##21a7c2)`
+> * `header (string|json)`
+> * `attachment | attachments`
+> * * If it is an `attachment` then only one file can be attached! but if it's `attachments` we can attach as many files as we want using key: value
+> * * * `1: ./test.sk`
+> * * * `2: ./test2.sk` 
+> * `data (nested format)`
+> * * `username (string)` 
+> * * `avatar-url (string)`
+> * * `tts (boolean)` 
+> * * `content (string ! Cannot be null, shall be empty)`
+> * * `embed (nested format)`
+> * * * `id (int|null|auto)` 
+> * * * `fields (string-json)`
+> * * * `title (string)`
+> * * * `thumbnail (nested json | json)`
+> * * * `color (hex color. e.g. ##21a7c2)`
 > ### 2. Web
 > * For web we can send files, we have available settings
-> * * `attachment | attachments`
-> * * * If it is an `attachment` then only one file can be attached! but if it's `attachments` we can attach as many files as we want using key: value
-> * * `content | contents`
-> * * * If it is an `content` then only one line can be posted! but if it's `contents` we can post as many lined as we want using key: value
-> * * * * `1: This is random text`
-> * * * * `2: This is a random text 2`
-> * * `header (string|json)`
+> * `attachment | attachments`
+> * * If it is an `attachment` then only one file can be attached! but if it's `attachments` we can attach as many files as we want using key: value
+> * `content | contents`
+> * * If it is an `content` then only one line can be posted! but if it's `contents` we can post as many lined as we want using key: value
+> * * * `1: This is random text`
+> * * * `2: This is a random text 2`
+> * `header (string|json)`
 > ### 3. Examples
 >```applescript
 >command web:
