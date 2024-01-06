@@ -1,1 +1,1 @@
-> Continue to [https://github.com/SkJsonTeam/skJson/wiki/Serialization](@Serializtion)
+> Official documentation [https://skjson.xyz/documentation/latest](@SkJson)
