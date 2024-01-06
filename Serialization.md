@@ -17,7 +17,7 @@
 >         set player's inventory to {inv::%player's uuid%}
 > ```
 > 
-> **How does Inventory Json look like?** *Exactly like this*
+> #### **How does Inventory Json look like?** *Exactly like this*
 > 
 > ```json
 > {
@@ -107,7 +107,7 @@
 > }
 > ```
 
-
+#### Example 2
 > as said you don't need to know any magic syntax or spells to serialize/deserialize data, let's show one more small example. Let's say we want to create a Json right away  that will contain a serialized position. Let's take a look at how to do this properly.
 > 
 > ```applescript
