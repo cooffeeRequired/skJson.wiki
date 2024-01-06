@@ -37,6 +37,7 @@ JSON can hold arrays of values (both unindexed and indexed, the so-called hash),
 > SkJson is a tool for [Skript](https://github.com/SkriptLang/Skript/releases) which allows us to process any `json` or `yaml` files and then use it as storage or also allows us to work with `Json String`, `WebRequests`, `Discord webbhooks` and `Serialization/Deserialization of data`
 
 ### How can I use SkJson?
+#### new json
 > The very basic syntax here is to create a Json, and that's relatively easy, let's say we create a new **`Command`** in a Script. In addition, I'll mention here that we can *cheat* a little bit because instead of `Skript escape` we can use, for example, `"{'Key': 'Value'}"` with Script escape `"{""Key": ""Value""}"`, also SkJson has the ability to fix a corrupted Json say from forgetting quotes for some key in the object `"{Key: ""Value""}"` SkJson thanks to the GSON library can even load such a corrupted Json correctly.\
 > 
 > Now we will see how to create Json from Text and other sources.
@@ -61,4 +62,25 @@ JSON can hold arrays of values (both unindexed and indexed, the so-called hash),
 >
 >       # Website
 >       set {_json} to json from website file "https://support.oneskyapp.com/hc/en-us/article_attachments/202761627"      
+> ```
+
+#### value/values (Looping)
+> Zakladní metodikou vždy bylo použivaní tzv. mappingu ale to zde již není potřeba.
+> ```applescript
+> command values:
+>   trigger:
+>       set {_json} to json from "{'array': [1, 2, false, 'random']}"
+>       loop values "array" of {_json}:
+>           send json-value # 1, 2, false, random
+>           send json-key # 1,2,3,4
+>       
+>       # Get Multiple values
+>       set {_json} to json from "{'A': false, 'V': true, 'Something': {}, 'array': [true, false, null]}"
+>       set {_values::*} to values of {_json}
+>       # {_values::*} = false, true, {}, [true, false, null]
+>
+>       # Get Single value
+>       set {_json} to json from "{'A': false, 'V': true, 'Something': {}, 'array': [true, false, null]}"
+>       set {_value} to value 'A' of {_json}
+>       # {_value} = false       
 > ```
