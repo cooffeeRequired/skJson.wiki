@@ -4,8 +4,7 @@
 
 <h1 align="center">Welcome to SkJson Wiki</h1>
 
-> Let's learn what SkJson is for and how to use it properly.
-> In general we could say that `SkJson` is very multifunctional, it contains some webrequest and also discord webhooks, some messages also work with files or it also allows us to use so called `cache` about all more about all this we will learn further.
+> Let's learn about what SkJson is for and how to use it properly. In general, we could say that SkJson is very multifunctional. It contains some web request functionalities, Discord webhooks, and also handles messages that work with files. Additionally, it allows us to use a so-called cache. We will delve further into all these aspects as we learn more
 
 ## We will have 5 Sections here:
 > Getting started [@introduction](https://github.com/SkJsonTeam/skJson/wiki/1.-Introduction) \
