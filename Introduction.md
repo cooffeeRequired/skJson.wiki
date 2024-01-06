@@ -88,12 +88,7 @@ JSON can hold arrays of values (both unindexed and indexed, the so-called hash),
 #### type of json / counts / isEmpty
 > Suppose we want to find out what type of json we have stored in variable..., or also how many identical elements our json contains
 > ```applescript
-> command checkJson:
->   trigger:
->       set {_json} to json from text "{'A': 1, 'B': 1, 'C': 1}"
->       send test({_json}, 3, 1)
->
->local function test(input: json, maxSameElements: number, value: object) :: bolean:
+>local function test(input: json, maxSameElements: number, value: object) :: boolean:
 >    if json element {_input} isn't empty:
 >        if type of {_input} is json object:
 >            if {_input} has value {_value}:
@@ -101,5 +96,10 @@ JSON can hold arrays of values (both unindexed and indexed, the so-called hash),
 >                if {_same} <= {maxSameElements}:
 >                    return true
 >
->    return false         
+>    return false
+>
+>command checkJson:
+>    trigger:
+>        set {_json} to json from text "{'A': 1, 'B': 1, 'C': 1}"
+>        send test({_json}, 3, 1)  
 > ```
