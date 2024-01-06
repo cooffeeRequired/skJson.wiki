@@ -37,3 +37,28 @@ JSON can hold arrays of values (both unindexed and indexed, the so-called hash),
 > SkJson is a tool for [Skript](https://github.com/SkriptLang/Skript/releases) which allows us to process any `json` or `yaml` files and then use it as storage or also allows us to work with `Json String`, `WebRequests`, `Discord webbhooks` and `Serialization/Deserialization of data`
 
 ### How can I use SkJson?
+> The very basic syntax here is to create a Json, and that's relatively easy, let's say we create a new **`Command`** in a Script. In addition, I'll mention here that we can *cheat* a little bit because instead of `Skript escape` we can use, for example, `"{'Key': 'Value'}"` with Script escape `"{""Key": ""Value""}"`, also SkJson has the ability to fix a corrupted Json say from forgetting quotes for some key in the object `"{Key: ""Value""}"` SkJson thanks to the GSON library can even load such a corrupted Json correctly.\
+> 
+> Now we will see how to create Json from Text and other sources.
+> ```applescript
+>command newJson:
+>   trigger:
+>       # Text
+>       set {_json} to json from "{Key: 20}"
+>       # {_json} = {"Key": 20}
+>       set {_jsons::*} to json from "{Something: true}", "{Another: false}"
+>       # {_jsons::*} = {"Something": true}, {"Another": false}
+>       
+>       # Files
+>       set {_json} to json from file "<path-to-your-json>/test.json"
+>       set {_json} to json from yaml file "<path-to-your-yaml>/test.yaml"
+>       
+>       # Objects
+>       set {_json} to json from player's location
+>       # {_json} = {"==":"org.bukkit.Location","yaw":0.0,"world":"world","x":0.0,"y":0.0,"z":0.0,"pitch":0.0}
+>       set {_jsonItem} to json from diamond sword named "Test"
+>       # {_jsonItem} = {"==":"org.bukkit.inventory.ItemStack","v":3578,"meta":{"==":"ItemMeta","meta-type":"UNSPECIFIC","display-name":"{\"extra\":[{\"text\":\"Test\"}],\"text\":\"\"}"},"type":"DIAMOND_SWORD"}
+>
+>       # Website
+>       set {_json} to json from website file "https://support.oneskyapp.com/hc/en-us/article_attachments/202761627"      
+> ```
