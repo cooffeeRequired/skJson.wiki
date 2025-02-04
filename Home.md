@@ -1,15 +1,49 @@
 <p align="center" style="align: center; text-align: center">
-<img align="center" alt="SkJson" width="40%" src="https://i.ibb.co/zV3Pxht/New-Project-4.png">
+<img align="center" alt="SkJson" width="30%" src="https://i.ibb.co/zV3Pxht/New-Project-4.png">
 </p>
 
-<h1 align="center">Welcome to SkJson Wiki</h1>
+<h1 align="center">Introduction</h1>
 
-> Let's learn about what SkJson is for and how to use it properly. In general, we could say that SkJson is very multifunctional. It contains some web request functionalities, Discord webhooks, and also handles messages that work with files. Additionally, it allows us to use a so-called cache. We will delve further into all these aspects as we learn more
+### What is SkJson?
+> [!NOTE]
+> - `SkJson` is a tool developed for `SkriptLang`, which extends the above mentioned > SkriptLang by the possibility of processing `.json|.jsonc` file, it allows to > serialize/deserialize various objects that are freely available in MC, it is also > possible to read and write files or to link files to the so-called `cache`.
+> 
+> - As for the mentioned `Cache`, it serves as a place in ram memory from where writing > and reading different files is extremely fast, and allows easy manipulation of files > directly in the code.
+> 
+> - `Skjson` also supports working with `WebRequests` and hence you can send web > requests of type *`POST, GET, PUT, PATCH, HEAD, MOCK, DELETE`* directly from the > Script and process the response directly.
+> 
+> ### Simple example of **JSON**
+> ```json
+> {
+>     "object": {},
+>     "array": [],
+>     "string": "Hello world!",
+>     "integer": 1,
+>     "float": 1.1,
+>     "boolean": true,
+>     "null": null
+> }
+> ```
+> - As for the `.jsonc` format, it is similar, but it can also contain comments
+> - ❗❗ **`JSONC`** is not yet available, but is planned for `SkJson 4.6`
+> ```jsonc
+> {
+>     // this serves as a sample JSONC
+>     "object": {}, // this is an object
+>     "array": [], // this is an array
+>     "string": "Hello world!",
+>     "integer": 1,
+>     "float": 1.1,
+>     "boolean": true,
+>     "null": null
+> }
+> ```
 
-## We will have 5 Sections here:
-> Getting started [@introduction](https://github.com/SkJsonTeam/skJson/wiki/1.-Introduction) \
-> Serialization and Deserialization of Object `(Skript | Bukkit)` [@Serialization](https://github.com/SkJsonTeam/skJson/wiki/2.-Serialization)\
-> Working with web requests [@WebRequests](https://github.com/SkJsonTeam/skJson/wiki/3.-WebRequests)\
-> Working with files [@Files](https://github.com/SkJsonTeam/skJson/wiki/4.-Files)\
-> Also mapping and formatting `Json` to `SkriptVar` and vice versa. [@Mapping](https://github.com/SkJsonTeam/skJson/wiki/5.-Mapping)\
-> And lastly, we'll talk about `cache` [@Cache](https://github.com/SkJsonTeam/skJson/wiki/6.-Cache)
+### Usage of `SkJson`
+> [!IMPORTANT]
+> - [`create new json`](./new_json.md) - here we will > show how to easily create `json` wishes in the > mentioned scriptlang
+> - [`work with json`](./work_with_json.md) - here we > show how to work with `json`, change, delete, add
+> - [`working with files`](./work_with_files.md) - here > we show how to work with files.
+> - [`working with requests`](./work_with_request.md) - > here we show how to work with requests
+> - [`working with cache`](./work_with_cache.md) - here > we show how to work with cache and how to link it to > files.
+> 
