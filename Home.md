@@ -56,7 +56,7 @@
 
 ### Usage of `SkJson`
 > [!IMPORTANT]
-> - [`create new json`](.[/new_json.md](https://github.com/cooffeeRequired/skJson/wiki/2.-Creation-of-Json)) - here we will > show how to easily create `json` wishes in the > mentioned scriptlang
+> - [`create new json`](https://github.com/cooffeeRequired/skJson/wiki/2.-Creation-of-Json) - here we will > show how to easily create `json` wishes in the > mentioned scriptlang
 > - [`work with json`](./work_with_json.md) - here we > show how to work with `json`, change, delete, add
 > - [`working with files`](./work_with_files.md) - here > we show how to work with files.
 > - [`working with requests`](./work_with_request.md) - > here we show how to work with requests
