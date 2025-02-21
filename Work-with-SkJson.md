@@ -4,54 +4,54 @@
 
 <h1 align="center">Work with SkJson</h1>
 
-## Získaní hodnot
-- Máme dva hlavní způsoby jak hodnoty z proměnné získámé, jedná možnost je použití `exprese` a druhá je pomocí tzv. `literal accessability`, která nám dovoluje rovnou z proměnné získat hodnotu.
+## Obtaining values
+- We have two main ways of getting values from a variable, one is by using `expression` and the other is by using `literal accessibility` which allows us to get the value directly from the variable.
 ### 1. Expression
-- `value[s]/element[s]` - toto Vám dovolí vzít konkretní hodnoty (list) a nebo jednu hodnotu právě z jsonu například
+- `value[s]/element[s]` - this allows you to take concrete values (list) or a single value just from json for example
 >[!IMPORTANT]
-> json source od tuď [{_json}](https://github.com/cooffeeRequired/skJson/wiki#you-could-do-your-own-player-statistics-system-with-skjson)
+> json source from here [{_json}](https://github.com/cooffeeRequired/skJson/wiki#you-could-do-your-own-player-statistics-system-with-skjson)
 
 > ```coffeescript
 > set {_players::*} to values "players" of {_json}
-> # Nebo pokud se bude jednat o plurar hodnotu jako je například 'string, integer, bool, a tak dále' tak můžeme použit value
+> > # Or if it is a plurar value such as 'string, integer, bool, and so on' we can use value
 > set {_corde} to value "players.933334f8-a330-4551-81dd-aafb677a8186.name" of {_json}
 >
-> # Můžeme použit také value když chceme vrátit něco jako JSON
+> # We can also use value when we want to return something as JSON
 > set {_player_json} to value "players.933334f8-a330-4551-81dd-aafb677a8186" of {_json}
 > ```
 
-### 2. Literal accessability
+### 2. Literal accessibility
 > [!IMPORTANT]
-> v tomto je dovoleno jen čístě slova a nebo pomocné závorky pro array.
-> ! NENÍ VŠAK DOVOLENO, JAKÉ KOLIV EXPRESE ANI PROMĚNNÉ
+> only read words or auxiliary brackets for arrays are allowed in this.
+> ! HOWEVER, NO COLLIDE EXPRESSIONS OR VARIABLES ARE ALLOWED
 >
-> json source od tuď [{_json}](https://github.com/cooffeeRequired/skJson/wiki#you-could-do-your-own-player-statistics-system-with-skjson)
+> json source from here [{_json}](https://github.com/cooffeeRequired/skJson/wiki#you-could-do-your-own-player-statistics-system-with-skjson)
 
-- **Příklad**
+- **Example**
  
 ```coffeescript
 send {_json}.players
-# toto je alternativa pro value "players" of {_json}
+# this is an alternative for the value "players" of {_json}
 
-# Pokud budete chtít použit nějaký složitější tvar například jako je UUID.. 933334f8-a330-4551-81dd-aafb677a8186, je potřeba to zabalit do ", například
+# If you want to use some more complex form such as UUID.. 933334f8-a330-4551-81dd-aafb677a8186, you need to wrap it in ", for example
 
 send {_json}.players."933334f8-a330-4551-81dd-aafb677a8186"
 
-send {_json}.players.933334f8-a330-4551-81dd-aafb677a8186 # ❌ Vám vráti chybu.
+send {_json}.players.933334f8-a330-4551-81dd-aafb677a8186 # ❌ will return an error.
 
-# získaní hodnoty z array
+# getting a value from an array
 
 set {_array_json} to json from "{J: [1,2,3]}"
 send {_array_json}.J[0]
 
-# Celé je to casesensitive takže pozor na velké a malé písmena.
+# The whole thing is casesensitive so watch out for case.
 
-send {_array_json}.j[0] # ❌ Vám vráti chybu.
-# [0] známena že vezmi první element z pole a vrať
+send {_array_json}.j[0] # ❌ will return an error.
+# [0] knows that take the first element from the array and return
 
-send {_array_json}.J # Vám vrátí [1,2,3]
-# Ale v případě že bude * na konci, parser vám vráti správně formatováný skript list
-send {_array_json}.J* # Vám vrátí 1, 2 and 3
+send {_array_json}.J # return [1,2,3]
+# But if there is a * at the end, the parser will return a correctly formatted script list
+send {_array_json}.J* # will return 1, 2 and 3
 ```
 
 ## Měnení jsonu `PREPARING`
