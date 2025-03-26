@@ -20,6 +20,3 @@ SkJson is a versatile extension for Skript that enhances file management capabil
 > - [Home](https://github.com/SkJsonTeam/skJson/wiki/4.5-WIP)
 > - [Create New JSON](https://github.com/SkJsonTeam/skJson/wiki/Creation-of-Json)
 > - [Work with JSON](https://github.com/SkJsonTeam/skJson/wiki/Work-with-SkJson)
-> - [Work with Files](https://github.com/SkJsonTeam/skJson/wiki/work_with_files)
-> - [Work with Requests](https://github.com/SkJsonTeam/skJson/wiki/work_with_request)
-> - [Work with Cache](https://github.com/SkJsonTeam/skJson/wiki/work_with_cache) 
