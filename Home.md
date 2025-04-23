@@ -1,22 +1,70 @@
-<p align="center" style="align: center; text-align: center">
-<img align="center" alt="SkJson" width="35%" src="https://i.ibb.co/zV3Pxht/New-Project-4.png">
-</p>
+# skJson Wiki 📚
 
-<h1 align="center">SkJson Wiki</h1>
+Welcome to the skJson Wiki! This documentation will help you understand and use the skJson addon for Skript.
 
-## Overview
-SkJson is a versatile extension for Skript that enhances file management capabilities, allowing for efficient storage and processing of player and server data using JSON files. It also supports web requests, enabling direct interaction with web services from within Skript.
+## What is skJson? 🤔
 
-## Version 4.1 Older
-> - [Home](https://github.com/SkJsonTeam/skJson/wiki/4.1-Older)
-> - [Introduction](https://github.com/SkJsonTeam/skJson/wiki/1.-Introduction)
-> - [Serialization and Deserialization of Objects `(Skript | Bukkit)`](https://github.com/SkJsonTeam/skJson/wiki/2.-Serialization)
-> - [Working with Web Requests](https://github.com/SkJsonTeam/skJson/wiki/3.-WebRequests)
-> - [Working with Files](https://github.com/SkJsonTeam/skJson/wiki/4.-Files)
-> - [Mapping and Formatting `Json` to `SkriptVar` and vice versa](https://github.com/SkJsonTeam/skJson/wiki/5.-Mapping)
-> - [Working with Cache](https://github.com/SkJsonTeam/skJson/wiki/6.-Cache)
+skJson is a powerful Skript addon that provides extensive JSON manipulation capabilities. It allows you to:
+- Create and manipulate JSON data
+- Work with JSON files and caching
+- Handle HTTP requests and responses
+- Use JSON path expressions
+- Map JSON to Skript variables
+- And much more!
 
-## Version 4.5 WIP
-> - [Home](https://github.com/SkJsonTeam/skJson/wiki/4.5-WIP)
-> - [Create New JSON](https://github.com/SkJsonTeam/skJson/wiki/Creation-of-Json)
-> - [Work with JSON](https://github.com/SkJsonTeam/skJson/wiki/Work-with-SkJson)
+## Key Features 🌟
+
+### JSON Operations
+- Create JSON from strings, objects, files, or websites
+- Modify JSON using path expressions
+- Handle arrays and objects
+- Pretty print JSON with formatting
+
+### File Management
+- Create and manage JSON files
+- File watchers for real-time updates
+- Cache management
+- Virtual storage support
+
+### HTTP Requests
+- Create and execute HTTP requests
+- Handle responses synchronously and asynchronously
+- Support for headers, query params, and attachments
+- Response status and content handling
+
+## Getting Started 🚀
+
+To get started with skJson, make sure you have:
+1. Skript installed on your server
+2. skJson addon installed
+3. Proper permissions set up
+
+## Documentation Sections 📑
+
+- [Creating JSON](Creating-JSON) - Learn how to create and work with JSON data
+- [Working with Files](Working-with-Files) - File operations and management
+- [Working with Cache](Working-with-Cache) - Caching and storage management
+- [Working with Requests](Working-with-Requests) - HTTP request handling
+- [Modifying JSON](Modifying-JSON) - JSON manipulation and path operations
+- [Examples](Examples) - Comprehensive usage examples
+
+## Support 💬
+
+If you need help or have questions:
+- Join our [Discord server](https://discord.gg/your-discord)
+- Check our [GitHub Issues](https://github.com/SkJsonTeam/skJson/issues)
+- Visit our [Documentation](https://github.com/SkJsonTeam/skJson/wiki)
+
+## Contributing 🤝
+
+We welcome contributions! If you want to help improve this documentation:
+1. Fork the repository
+2. Make your changes
+3. Submit a pull request
+
+## License 📄
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details. 
+
+> [!NOTE]
+> For more information about Markdown formatting and alerts, see [GitHub's discussion on Markdown alerts](https://github.com/orgs/community/discussions/16925). 
