@@ -5,7 +5,7 @@ This guide covers how to modify and manipulate JSON data in skJson.
 ## Basic Modifications 📝
 
 ### Setting Values
-```skript
+```vbs
 # Set value using path
 set {_json}.name to "John"
 set {_json}.age to 25
@@ -18,7 +18,7 @@ set value of json path "user.address.city" in {_json} to "New York"
 ```
 
 ### Adding Values
-```skript
+```vbs
 # Add to array
 add "item1" to {_json}.items
 add "item2" to {_json}.items
@@ -31,7 +31,7 @@ add "item" to json path "items" in {_json}
 ```
 
 ### Removing Values
-```skript
+```vbs
 # Remove from array
 remove "item1" from {_json}.items
 
@@ -45,7 +45,7 @@ remove value of json path "items.0" in {_json}
 ## Advanced Operations 🚀
 
 ### Working with Arrays
-```skript
+```vbs
 # Access array elements
 set {_first} to {_json}.items[0]
 set {_last} to {_json}.items[-1]
@@ -58,7 +58,7 @@ add 1, 2 and 3 to {_json}.items
 ```
 
 ### Working with Objects
-```skript
+```vbs
 # Get all keys
 set {_keys::*} to all keys of {_json}
 
@@ -73,7 +73,7 @@ remove key "key1" and "key2" from {_json}
 ## JSON Path Operations 🗺️
 
 ### Using JSON Path
-```skript
+```vbs
 # Create JSON path
 set {_path} to json path "user.address.city" in {_json}
 
@@ -85,7 +85,7 @@ set value of json path "user.address.city" in {_json} to "New York"
 ```
 
 ### Path Validation
-```skript
+```vbs
 # Check if path exists
 if {_json} has values "user.address.city":
     send "Path exists!"
@@ -108,7 +108,7 @@ if {_json} has key "user.address.city":
 ## Examples 📚
 
 ### User Profile Update
-```skript
+```vbs
 # Update user profile
 set {_json}.user.name to "John Doe"
 set {_json}.user.age to 30
@@ -118,7 +118,7 @@ add "admin" to {_json}.user.roles
 ```
 
 ### Inventory Management
-```skript
+```vbs
 # Add item to inventory
 set {_item} to json from "{'id': '123', 'name': 'Sword', 'quantity': 1}"
 add {_item} to {_json}.inventory.items
@@ -131,7 +131,7 @@ remove {_json}.inventory.items[0]
 ```
 
 ### Complex Structure Modification
-```skript
+```vbs
 # Create complex structure
 set {_json} to json from "{r: [10, 20], a: {b: true}}"
 
@@ -145,7 +145,7 @@ set value of json path "r[1].e[0].x.b" in {_json} to "troll 3"
 ## Common Issues and Solutions 🔍
 
 ### Invalid Path
-```skript
+```vbs
 # Check if path exists before modification
 if {_json} has key "user":
     set {_json}.user.name to "John"
@@ -154,7 +154,7 @@ else:
 ```
 
 ### Type Mismatch
-```skript
+```vbs
 # Ensure correct type
 if json type of {_json}.age is json-primitive:
     set {_json}.age to 25
@@ -163,7 +163,7 @@ else:
 ```
 
 ### Value Removal
-```skript
+```vbs
 # Remove specific value
 remove false from {_json}
 

@@ -5,7 +5,7 @@ This guide covers how to work with JSON files using skJson.
 ## File Operations 🔧
 
 ### Creating New Files
-```skript
+```vbs
 # Create empty JSON file
 create json file "data.json"
 
@@ -17,7 +17,7 @@ create json file "data.json" with configuration[replace=true, encoding=UTF-8]
 ```
 
 ### Binding Files
-```skript
+```vbs
 # Bind JSON file to a storage ID
 bind json file "data.json" as "my-storage"
 
@@ -26,7 +26,7 @@ bind json file "data.json" as "my-storage" and let bind storage watcher
 ```
 
 ### Unbinding Files
-```skript
+```vbs
 # Unbind storage
 unbind json storage id "my-storage"
 ```
@@ -34,7 +34,7 @@ unbind json storage id "my-storage"
 ## File Watchers 👀
 
 ### Setting Up Watchers
-```skript
+```vbs
 # Bind storage watcher
 bind storage watcher to "my-storage"
 
@@ -43,7 +43,7 @@ unbind storage watcher from "my-storage"
 ```
 
 ### Watcher Events
-```skript
+```vbs
 on json watcher file change:
     set {_file} to event-file
     set {_uuid} to event-uuid
@@ -54,19 +54,19 @@ on json watcher file change:
 ## File Management 📂
 
 ### Checking File Existence
-```skript
+```vbs
 if json file "data.json" exists:
     send "File exists!"
 ```
 
 ### Getting All JSON Files
-```skript
+```vbs
 # Get all JSON files in a directory
 set {_files::*} to all json files from dir "plugins/Skript/data"
 ```
 
 ### File Path Operations
-```skript
+```vbs
 # Get file path from watcher event
 on json watcher file change:
     set {_path} to event-file
@@ -86,7 +86,7 @@ on json watcher file change:
 ## Examples 📚
 
 ### Player Data Storage
-```skript
+```vbs
 # Create player data file
 create json file "plugins/Skript/playerdata/%player's uuid%.json"
 
@@ -100,7 +100,7 @@ save json storage id "player-%player's uuid%"
 ```
 
 ### Configuration File
-```skript
+```vbs
 # Create config file
 create json file "plugins/Skript/config.json" and write to it "{'debug': false, 'maxPlayers': 100}"
 
@@ -114,7 +114,7 @@ on json watcher file change:
 ```
 
 ### File System Operations
-```skript
+```vbs
 # List all JSON files in directory
 set {_files::*} to all json files from dir "plugins/Skript/data"
 
@@ -128,7 +128,7 @@ loop {_files::*}:
 ## Common Issues and Solutions 🔍
 
 ### File Not Found
-```skript
+```vbs
 # Always check if file exists
 if json file "data.json" exists:
     set {_json} to json from file "data.json"
@@ -137,13 +137,13 @@ else:
 ```
 
 ### Permission Issues
-```skript
+```vbs
 # Make sure the plugin has write permissions
 create json file "data.json" with configuration[replace=true]
 ```
 
 ### File Encoding
-```skript
+```vbs
 # Specify encoding when creating file
 create json file "data.json" with configuration[encoding=UTF-8]
 ```
