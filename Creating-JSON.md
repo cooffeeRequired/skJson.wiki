@@ -5,7 +5,7 @@ This guide will show you how to create and work with JSON data in your Skript sc
 ## Basic JSON Creation 📝
 
 ### From String
-```vbs
+```coffee
 # Create JSON from a string
 set {_json} to json from "{'name': 'John', 'age': 25}"
 
@@ -14,7 +14,7 @@ set {_json} to json from "{'user': {'name': 'John', 'age': 25, 'address': {'city
 ```
 
 ### From Objects
-```vbs
+```coffee
 # Create from Skript objects
 set {_json} to json from player's location
 set {_json} to json from player's inventory
@@ -22,13 +22,13 @@ set {_json} to json from diamond tools
 ```
 
 ### From Website
-```vbs
+```coffee
 # Create from a website
 set {_json} to json from website "https://api.example.com/data.json"
 ```
 
 ### From File
-```vbs
+```coffee
 # Create from a file
 set {_json} to json from file "plugins/Skript/data.json"
 ```
@@ -36,7 +36,7 @@ set {_json} to json from file "plugins/Skript/data.json"
 ## Working with JSON Data 🔧
 
 ### Accessing Values
-```vbs
+```coffee
 # Get values using path
 set {_name} to value "name" of {_json}
 set {_age} to value "age" of {_json}
@@ -49,7 +49,7 @@ set {_keys::*} to all keys of {_json}
 ```
 
 ### Pretty Printing
-```vbs
+```coffee
 # Print JSON with formatting
 send {_json} as pretty print
 
@@ -60,7 +60,7 @@ send {_json} as uncolored pretty print
 ## JSON Types and Validation ✅
 
 ### Checking JSON Type
-```vbs
+```coffee
 if json type of {_json} is json-object:
     send "This is a JSON object"
 else if json type of {_json} is json-array:
@@ -72,13 +72,13 @@ else if json type of {_json} is json-null:
 ```
 
 ### Checking if Empty
-```vbs
+```coffee
 if {_json} is empty:
     send "JSON is empty"
 ```
 
 ### Checking Values and Keys
-```vbs
+```coffee
 # Check if JSON has specific values
 if {_json} has values 1 and 3:
     send "Values exist!"
@@ -101,19 +101,19 @@ if {_json} has keys "name" and "age":
 ## Examples 📚
 
 ### Creating a Player Profile
-```vbs
+```coffee
 set {_profile} to json from "{'name': '%player%', 'uuid': '%player's uuid%', 'lastLogin': '%now%'}"
 ```
 
 ### Creating an Inventory Snapshot
-```vbs
+```coffee
 set {_inventory} to json from player's inventory
 set {_inventory}.owner to player's name
 set {_inventory}.timestamp to now
 ```
 
 ### Creating from Website Data
-```vbs
+```coffee
 set {_json} to json from website "https://api.example.com/users"
 if json type of {_json} is json-array:
     loop values of {_json}:
@@ -123,7 +123,7 @@ if json type of {_json} is json-array:
 ## Common Issues and Solutions 🔍
 
 ### Invalid JSON Format
-```vbs
+```coffee
 # Wrong
 set {_json} to json from "{name: John}" # Missing quotes
 
@@ -132,7 +132,7 @@ set {_json} to json from "{'name': 'John'}"
 ```
 
 ### Accessing Nested Values
-```vbs
+```coffee
 # For nested objects
 set {_value} to value "user.address.city" of {_json}
 
