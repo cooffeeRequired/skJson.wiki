@@ -46,7 +46,7 @@ remove value of json path "items.0" in {_json}
 
 ### Working with Arrays
 
-~~ set {_last} to {_json}.items[-1] ~~ # comming soon
+~set {_last} to {_json}.items[-1]~ - comming soon
 ```coffee
 # Access array elements
 set {_first} to {_json}.items[0]
