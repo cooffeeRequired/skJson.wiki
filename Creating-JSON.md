@@ -35,6 +35,11 @@ set {_json} to json from file "plugins/Skript/data.json"
 
 ## Working with JSON Data 🔧
 
+>[!IMPORTANT]
+> Conflict: 
+> - Skript-reflect: if you use skript-reflect, don't use the `[]` access for the field, but wrap the number for the example. `{_array}.0` == `{_array}[0]`
+> - SkBee - SkJson is now set to be loaded before SkBee to prevent conflicts.
+
 ### Accessing Values
 ```coffee
 # Get values using path
