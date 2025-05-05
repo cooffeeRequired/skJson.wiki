@@ -126,7 +126,7 @@ set {_request}'s attachments to attachment("*/test.json")
 execute {_request} as non blocking
 
 # Handle response
-on http response received:
+on received response:
     if status of event-response is "OK":
         send "File uploaded successfully!"
 ```
