@@ -1,5 +1,3 @@
-# Modifying JSON 🔧
-
 This guide covers how to modify and manipulate JSON data in skJson.
 
 ## Basic Modifications 📝
