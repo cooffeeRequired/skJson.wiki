@@ -5,13 +5,13 @@ This guide explains how to work with JSON caching in skJson.
 ## Cache Basics 📚
 
 ### Creating Virtual Storage
-```coffee
+```applescript
 # Create a virtual storage (in-memory)
 create json virtual storage named "my-virtual-storage"
 ```
 
 ### Checking Cache Status
-```coffee
+```applescript
 # Check if storage is cached
 if json storage with id "my-storage" is cached:
     send "Storage is cached!"
@@ -24,7 +24,7 @@ if json storage with id "my-storage" is listened:
 ## Cache Operations 🔧
 
 ### Accessing Cached Data
-```coffee
+```applescript
 # Get cached storage
 set {_data} to json storage of id "my-storage"
 
@@ -33,7 +33,7 @@ set {_all_storages::*} to all json storages
 ```
 
 ### Saving Cache
-```coffee
+```applescript
 # Save specific storage
 save json storage id "my-storage"
 
@@ -44,7 +44,7 @@ save all json storages
 ## Cache Management 📊
 
 ### Mapping JSON to Variables
-```coffee
+```applescript
 # Map JSON to Skript variables
 map {_json} to {_mapped::*}
 
@@ -53,13 +53,13 @@ async map {_json} to {_mapped::*}
 ```
 
 ### Getting JSON Size
-```coffee
+```applescript
 # Get size of JSON object/array
 set {_size} to json size of {_json}
 ```
 
 ### Cache Invalidation
-```coffee
+```applescript
 # Check if cache is valid
 if json storage with id "my-storage" is cached:
     set {_data} to json storage of id "my-storage"
@@ -82,7 +82,7 @@ else:
 ## Examples 📝
 
 ### Player Data Cache
-```coffee
+```applescript
 # Create virtual storage for player data
 create json virtual storage named "player-%player's uuid%"
 
@@ -95,7 +95,7 @@ set {_player_data} to json storage of id "player-%player's uuid%"
 ```
 
 ### Configuration Cache
-```coffee
+```applescript
 # Create config cache
 create json virtual storage named "config"
 
@@ -110,7 +110,7 @@ on json watcher file change:
 ```
 
 ### Cache Mapping Example
-```coffee
+```applescript
 # Create and populate cache
 set {_json} to json from "{'users': [{'name': 'John'}, {'name': 'Jane'}]}"
 set json storage of id "users" to {_json}
@@ -126,7 +126,7 @@ loop {_users::*}:
 ## Common Issues and Solutions 🔍
 
 ### Cache Invalidation
-```coffee
+```applescript
 # Check if cache is valid
 if json storage with id "my-storage" is cached:
     set {_data} to json storage of id "my-storage"
@@ -137,7 +137,7 @@ else:
 ```
 
 ### Memory Management
-```coffee
+```applescript
 # Clear unused cache
 if json size of {_json} > 1000:
     save json storage id "my-storage"
@@ -145,7 +145,7 @@ if json size of {_json} > 1000:
 ```
 
 ### Cache Synchronization
-```coffee
+```applescript
 # Ensure cache is up to date
 on json watcher file change:
     if event-uuid is "my-storage":

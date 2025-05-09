@@ -5,49 +5,93 @@ This guide covers how to modify and manipulate JSON data in skJson.
 ## Basic Modifications 📝
 
 ### Setting Values
-```coffee
+```applescript
 # Set value using path
-set {_json}.name to "John"
-set {_json}.age to 25
+set json value "x.y" of {_json} to 1
+set json values "x.y" of {_json} to 2, 3 and 4
 
-# Set nested values
-set {_json}.user.address.city to "New York"
-
-# Set value using JSON path
-set value of json path "user.address.city" in {_json} to "New York"
+# Set using literal syntax
+set {_json}.list to "[]"
+set {_json}.object to "{}"
+set {_json}.object.key to "value"
+set {_json}.object.val to "value 2"
 ```
 
 ### Adding Values
-```coffee
-# Add to array
-add "item1" to {_json}.items
-add "item2" to {_json}.items
+```applescript
+# Add to array using path
+add 10 to json array "x.y.z[]" of {_json}
+add 20 and 30 and "lol" to json array "x.y.z" of {_json}
 
-# Add to object
-set {_json}.newField to "value"
-
-# Add to JSON path
-add "item" to json path "items" in {_json}
+# Add using literal syntax
+add 40 and "K" to {_json}.list
+add location(0, 0, 0) and location(0, 0, 1) to {_json}.list
+add 10 to {_json}.object
 ```
 
 ### Removing Values
-```coffee
-# Remove from array
-remove "item1" from {_json}.items
+```applescript
+# Remove from array using path
+remove 10 from json array "x.y.z" of {_json}
+remove "lol" from json array "x.y.z" of {_json}
 
-# Remove from object
-remove {_json}.oldField
+# Remove using literal syntax
+remove 1 and 40 from {_json}.list
+remove "good" from {_json}.list
+remove "value" and "value 2" from {_json}.object
+```
 
-# Remove using JSON path
-remove value of json path "items.0" in {_json}
+### Deleting Values
+```applescript
+# Delete using path
+delete json value "x" of {_json}
+delete json values "x.y" of {_json}
+
+# Delete using literal syntax
+delete {_json}.object
+delete {_json}.list
+delete {_json}.list[0]
+```
+
+### Getting Values
+```applescript
+# Get using path
+set {_value} to json value "x.y" of {_json}
+set {_values::*} to json values "x.y" of {_json}
+
+# Get using literal syntax
+send {_json}.list.0 #* -> 1
+send {_json}.list.1 #* -> 2
+send {_json}.list.2 #* -> "good"
+send {_json}.list #* -> 1, 2, "good"
+send {_json}.object.key #* -> "value"
+```
+
+### Removing All Values
+```applescript
+# Remove all using path
+remove all 1 from json values "x.y" of {_json}
+remove all 2 and 3 from json values "x.y" of {_json}
+
+# Remove all using literal syntax
+remove all 1 from {_json}.list
+remove all "value" from {_json}.object
+```
+
+### Resetting Values
+```applescript
+# Reset using path
+reset json array "x.y.z" of {_json}
+reset json object "x.y" of {_json}
+
+# Reset using literal syntax
+reset {_json}.object
 ```
 
 ## Advanced Operations 🚀
 
 ### Working with Arrays
-
-~set {_last} to {_json}.items[-1]~ - comming soon
-```coffee
+```applescript
 # Access array elements
 set {_first} to {_json}.items[0]
 
@@ -59,7 +103,7 @@ add 1, 2 and 3 to {_json}.items
 ```
 
 ### Working with Objects
-```coffee
+```applescript
 # Get all keys
 set {_keys::*} to all keys of {_json}
 
@@ -69,31 +113,6 @@ if {_json} has key "name":
 
 # Remove multiple keys
 remove key "key1" and "key2" from {_json}
-```
-
-## JSON Path Operations 🗺️
-
-### Using JSON Path
-```coffee
-# Create JSON path
-set {_path} to json path "user.address.city" in {_json}
-
-# Add to path
-add "newCity" to {_path}
-
-# Set value using path
-set value of json path "user.address.city" in {_json} to "New York"
-```
-
-### Path Validation
-```coffee
-# Check if path exists
-if {_json} has values "user.address.city":
-    send "Path exists!"
-
-# Check if key exists in path
-if {_json} has key "user.address.city":
-    send "Key exists in path!"
 ```
 
 ## Best Practices 💡
@@ -109,7 +128,7 @@ if {_json} has key "user.address.city":
 ## Examples 📚
 
 ### User Profile Update
-```coffee
+```applescript
 # Update user profile
 set {_json}.user.name to "John Doe"
 set {_json}.user.age to 30
@@ -119,7 +138,7 @@ add "admin" to {_json}.user.roles
 ```
 
 ### Inventory Management
-```coffee
+```applescript
 # Add item to inventory
 set {_item} to json from "{'id': '123', 'name': 'Sword', 'quantity': 1}"
 add {_item} to {_json}.inventory.items
@@ -132,21 +151,21 @@ remove {_json}.inventory.items[0]
 ```
 
 ### Complex Structure Modification
-```coffee
+```applescript
 # Create complex structure
 set {_json} to json from "{r: [10, 20], a: {b: true}}"
 
 # Modify nested structure
-set value of json path "r[0].A" in {_json} to "classic set - array - nested"
-set value of json path "r[1].c" in {_json} to "troll"
-set value of json path "r[1].d" in {_json} to "troll 2"
-set value of json path "r[1].e[0].x.b" in {_json} to "troll 3"
+set json value "r[0].A" of {_json} to "classic set - array - nested"
+set json value "r[1].c" of {_json} to "troll"
+set json value "r[1].d" of {_json} to "troll 2"
+set json value "r[1].e[0].x.b" of {_json} to "troll 3"
 ```
 
 ## Common Issues and Solutions 🔍
 
 ### Invalid Path
-```coffee
+```applescript
 # Check if path exists before modification
 if {_json} has key "user":
     set {_json}.user.name to "John"
@@ -155,7 +174,7 @@ else:
 ```
 
 ### Type Mismatch
-```coffee
+```applescript
 # Ensure correct type
 if json type of {_json}.age is json-primitive:
     set {_json}.age to 25
@@ -164,7 +183,7 @@ else:
 ```
 
 ### Value Removal
-```coffee
+```applescript
 # Remove specific value
 remove false from {_json}
 
@@ -184,4 +203,4 @@ remove values true from {_json}.a
 - See [Creating JSON](Creating-JSON) 
 
 > [!NOTE]
-> For more information about Markdown formatting and alerts, see [GitHub's discussion on Markdown alerts](https://github.com/orgs/community/discussions/16925). 
+> For more information about Markdown formatting and alerts, see [GitHub's discussion on Markdown alerts](https://github.com/orgs/community/discussions/16925).

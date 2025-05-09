@@ -5,7 +5,7 @@ This guide will show you how to create and work with JSON data in your Skript sc
 ## Basic JSON Creation 📝
 
 ### From String
-```coffee
+```applescript
 # Create JSON from a string
 set {_json} to json from "{'name': 'John', 'age': 25}"
 
@@ -14,7 +14,7 @@ set {_json} to json from "{'user': {'name': 'John', 'age': 25, 'address': {'city
 ```
 
 ### From Objects
-```coffee
+```applescript
 # Create from Skript objects
 set {_json} to json from player's location
 set {_json} to json from player's inventory
@@ -22,13 +22,13 @@ set {_json} to json from diamond tools
 ```
 
 ### From Website
-```coffee
+```applescript
 # Create from a website
 set {_json} to json from website "https://api.example.com/data.json"
 ```
 
 ### From File
-```coffee
+```applescript
 # Create from a file
 set {_json} to json from file "plugins/Skript/data.json"
 ```
@@ -41,7 +41,7 @@ set {_json} to json from file "plugins/Skript/data.json"
 > - SkBee - SkJson is now set to be loaded before SkBee to prevent conflicts.
 
 ### Accessing Values
-```coffee
+```applescript
 # Get values using path
 set {_name} to value "name" of {_json}
 set {_age} to value "age" of {_json}
@@ -54,7 +54,7 @@ set {_keys::*} to all keys of {_json}
 ```
 
 ### Pretty Printing
-```coffee
+```applescript
 # Print JSON with formatting
 send {_json} as pretty print
 
@@ -65,7 +65,7 @@ send {_json} as uncolored pretty print
 ## JSON Types and Validation ✅
 
 ### Checking JSON Type
-```coffee
+```applescript
 if json type of {_json} is json-object:
     send "This is a JSON object"
 else if json type of {_json} is json-array:
@@ -77,13 +77,13 @@ else if json type of {_json} is json-null:
 ```
 
 ### Checking if Empty
-```coffee
+```applescript
 if {_json} is empty:
     send "JSON is empty"
 ```
 
 ### Checking Values and Keys
-```coffee
+```applescript
 # Check if JSON has specific values
 if {_json} has values 1 and 3:
     send "Values exist!"
@@ -91,6 +91,26 @@ if {_json} has values 1 and 3:
 # Check if JSON has specific keys
 if {_json} has keys "name" and "age":
     send "Keys exist!"
+```
+
+## Sorting JSON Data 📊
+
+### Sorting by Key
+```applescript
+# Sort in ascending order by key
+set {_sorted} to {_json} in ascending order by key
+
+# Sort in descending order by key
+set {_sorted} to {_json} in descending order by key
+```
+
+### Sorting by Value
+```applescript
+# Sort in ascending order by value
+set {_sorted} to {_json} in ascending order by value
+
+# Sort in descending order by value
+set {_sorted} to {_json} in descending order by value
 ```
 
 ## Best Practices 💡
@@ -106,19 +126,19 @@ if {_json} has keys "name" and "age":
 ## Examples 📚
 
 ### Creating a Player Profile
-```coffee
+```applescript
 set {_profile} to json from "{'name': '%player%', 'uuid': '%player's uuid%', 'lastLogin': '%now%'}"
 ```
 
 ### Creating an Inventory Snapshot
-```coffee
+```applescript
 set {_inventory} to json from player's inventory
 set {_inventory}.owner to player's name
 set {_inventory}.timestamp to now
 ```
 
 ### Creating from Website Data
-```coffee
+```applescript
 set {_json} to json from website "https://api.example.com/users"
 if json type of {_json} is json-array:
     loop values of {_json}:
@@ -128,7 +148,7 @@ if json type of {_json} is json-array:
 ## Common Issues and Solutions 🔍
 
 ### Invalid JSON Format
-```coffee
+```applescript
 # Wrong
 set {_json} to json from "{name: John}" # Missing quotes
 
@@ -137,7 +157,7 @@ set {_json} to json from "{'name': 'John'}"
 ```
 
 ### Accessing Nested Values
-```coffee
+```applescript
 # For nested objects
 set {_value} to value "user.address.city" of {_json}
 

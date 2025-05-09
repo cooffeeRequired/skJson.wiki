@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "version": "5.0"
+    "version": "5.1.2"
   },
   "events": [
     {
@@ -10,7 +10,7 @@
         "will return last http response"
       ],
       "examples": [
-        "on response received"
+        "on received response"
       ],
       "since": [
         "5.0"
@@ -55,8 +55,8 @@
         "send true if json file \"...\" exists"
       ],
       "patterns": [
-        "[skjson]json file %string% exists",
-        "[skjson]json file %string% does(n't| not) exist"
+        "[skjson] json file %string% exists",
+        "[skjson] json file %string% does(n't| not) exist"
       ]
     },
     {
@@ -66,8 +66,8 @@
         "set {_json} to json from \"{}\"\nif json {_json} is empty:\n    send true\n"
       ],
       "patterns": [
-        "[skjson]json %jsonelement% is empty",
-        "[skjson]json %jsonelement% is(n't| not) empty"
+        "[skjson] json %jsonelement% is empty",
+        "[skjson] json %jsonelement% is(n't| not) empty"
       ]
     },
     {
@@ -80,8 +80,8 @@
         "4.1 - API UPDATE"
       ],
       "patterns": [
-        "[skjson][the] json storage [with [the] id] %string% is cached",
-        "[skjson][the] json storage [with [the] id] %string% is(n't| not) cached"
+        "[skjson] [the] json storage [with [the] id] %string% is cached",
+        "[skjson] [the] json storage [with [the] id] %string% is(n't| not) cached"
       ]
     },
     {
@@ -94,8 +94,8 @@
         "4.1 - API UPDATE"
       ],
       "patterns": [
-        "[skjson][the] json storage [with [the] id] %string% is listened",
-        "[skjson][the] json storage [with [the] id] %string% is(n't| not) listened"
+        "[skjson] [the] json storage [with [the] id] %string% is listened",
+        "[skjson] [the] json storage [with [the] id] %string% is(n't| not) listened"
       ]
     },
     {
@@ -111,8 +111,8 @@
         "4.2"
       ],
       "patterns": [
-        "[skjson]%jsonelement% has [all] (value[s]|key[s]) %objects%",
-        "[skjson]%jsonelement% does(n't| not) have [all] (value[s]|key[s]) %objects%"
+        "[skjson] [json] %jsonelement% has [all] (value[s]|key[s]) %objects%",
+        "[skjson] [json] %jsonelement% does(n't| not) have [all] (value[s]|key[s]) %objects%"
       ]
     },
     {
@@ -123,14 +123,14 @@
       ],
       "examples": [
         "set {_json} to json from \"{data: {}}\"",
-        "if json type of {_j} is json-object"
+        "if json type of {_j} is json object"
       ],
       "since": [
         "2.7"
       ],
       "patterns": [
-        "[skjson]json type of %jsonelement% is (json[-]:object|json[-]:array|json[-]:primitive|json[-]:null)",
-        "[skjson]json type of %jsonelement% (is(n't| not)) (json[-]:object|json[-]:array|json[-]:primitive|json[-]:null)"
+        "[skjson] json type of %jsonelement% is (json[ ](object)|json[ ](array)|json[ ](primitive)|json[ ](null))",
+        "[skjson] json type of %jsonelement% (is(n't| not)) (json[ ](object)|json[ ](array)|json[ ](primitive)|json[ ](null))"
       ]
     }
   ],
@@ -148,8 +148,8 @@
         "2.8.0 - performance & clean"
       ],
       "patterns": [
-        "[skjson](bind|link) json file %string% as %string%",
-        "[skjson](bind|link) json file %string% as %string% and let bind storage watcher"
+        "[skjson] (bind|link) json file %string% as %string%",
+        "[skjson] (bind|link) json file %string% as %string% and let bind storage watcher"
       ]
     },
     {
@@ -165,8 +165,8 @@
         "4.1 - API UPDATE"
       ],
       "patterns": [
-        "[skjson]bind storage watcher to %string%",
-        "[skjson]unbind storage watcher from %string%"
+        "[skjson] bind storage watcher to %string%",
+        "[skjson] unbind storage watcher from %string%"
       ]
     },
     {
@@ -184,10 +184,10 @@
         "2.6.2, 4.1 - API UPDATE"
       ],
       "patterns": [
-        "[skjson]new json file %string%",
-        "[skjson]new json file %string% with [content] %objects%",
-        "[skjson]create json file %string% [with configuration<\\[\\s*((\\w+)=([\\w-]+)(?:,\\s*)?)+\\s*\\]>]",
-        "[skjson]create json file %string% and write to it %object% [with configuration<\\[\\s*((\\w+)=([\\w-]+)(?:,\\s*)?)+\\s*\\]>]"
+        "[skjson] new json file %string%",
+        "[skjson] new json file %string% with [content] %objects%",
+        "[skjson] create json file %string% [with configuration<\\[\\s*((\\w+)=([\\w-]+)(?:,\\s*)?)+\\s*\\]>]",
+        "[skjson] create json file %string% and write to it %object% [with configuration<\\[\\s*((\\w+)=([\\w-]+)(?:,\\s*)?)+\\s*\\]>]"
       ]
     },
     {
@@ -203,8 +203,8 @@
         "4.1 - API UPDATE"
       ],
       "patterns": [
-        "[skjson]save json storage [id] %string%",
-        "[skjson]save all json storages"
+        "[skjson] save json storage [id] %string%",
+        "[skjson] save all json storages"
       ]
     },
     {
@@ -224,7 +224,7 @@
         "5.0"
       ],
       "patterns": [
-        "[skjson]execute %request% [as [(non|not)(-| )blocking]]"
+        "[skjson] execute %request% [as [(non|not)(-| )blocking]]"
       ]
     },
     {
@@ -234,13 +234,13 @@
         "Unbinds the storage for the given id. This is used to unbind the storage from the file."
       ],
       "examples": [
-        "unbind json storage id \"my-json-storage\""
+        "unbind json storage of id \"my-json-storage\""
       ],
       "since": [
         "4.1 - API UPDATE"
       ],
       "patterns": [
-        "[skjson]un(bind|link) json storage [id] %string%"
+        "[skjson] un(bind|link) json storage [of] id %string%"
       ]
     },
     {
@@ -256,7 +256,7 @@
         "2.9"
       ],
       "patterns": [
-        "[skjson]create json virtual storage named %string%"
+        "[skjson] create json virtual storage named %string%"
       ]
     },
     {
@@ -272,11 +272,34 @@
         "1.9, 2.9 - Support mapping json from functions, 4.1 performance increase"
       ],
       "patterns": [
-        "[skjson][async] (map|copy) %jsonelement% to %objects%"
+        "[skjson] [async] (map|copy) %jsonelement% to %objects%"
       ]
     }
   ],
   "expressions": [
+    {
+      "id": "ExprArrayObject",
+      "name": "Array/Object",
+      "description": [
+        "Changer.",
+        "You can SET/ADD/REMOVE/RESET/DELETE/REMOVE_ALL"
+      ],
+      "examples": [
+        "    set json value \"x.y\" of {_json} to 1\n    set json values \"x.y\" of {_json} to 2, 3 and 4 #-> #?throws error when single\n\n    add 10 to json array \"x.y.z[]\" of {_json}\n    add 20 and 30 and \"lol\" to json array \"x.y.z\" of {_json}\n\n    remove 10 from json array \"x.y.z\" of {_json}\n    remove \"lol\" from json array \"x.y.z\" of {_json}\n\n    delete json value \"x\" of {_json}\n    delete json values \"x.y\" of {_json} #-> #?throws error when single\n\n    set {_value} to json value \"x.y\" of {_json}\n    set {_values::*} to json values \"x.y\" of {_json}\n\n    remove all 1 from json values \"x.y\" of {_json}\n    remove all 2 and 3 from json values \"x.y\" of {_json}\n     \n    reset json array \"x.y.z\" of {_json}\n    reset json object \"x.y\" of {_json}\n"
+      ],
+      "since": [
+        "5.1.2"
+      ],
+      "return type": "Object",
+      "changers": [
+        "add",
+        "remove",
+        "reset"
+      ],
+      "patterns": [
+        "[skjson] json (array|object) %string% of %jsonelement%"
+      ]
+    },
     {
       "id": "ExprCountElements",
       "name": "Count keys/values in the json",
@@ -291,7 +314,7 @@
       ],
       "return type": "integer",
       "patterns": [
-        "[skjson][the] count of (key[s]|value[s]) %object% in %jsonelement%"
+        "[skjson] [the] count of (key[s]|value[s]) %object% in %jsonelement%"
       ]
     },
     {
@@ -310,32 +333,12 @@
       "changers": [
         "add",
         "remove",
-        "remove all"
+        "remove all",
+        "reset"
       ],
       "patterns": [
         "[the] form[atted [json]] of %jsonelements%",
         "%jsonelements%'[s] form[atted [json]]"
-      ]
-    },
-    {
-      "id": "ExprJsonPath",
-      "name": "Get Json Path",
-      "description": [
-        "Returns the json path from the given json element. The path must be a valid json path."
-      ],
-      "examples": [
-        "set {_json} to json from \"{array: [{A: 1, B: 2, C: 3}]}\"\nsend json path \"array.0\" in {_json}\nsend json path \"array.0.A\" in {_json}\n\n\nset {_json} to json from \"{}\"\nset value of json path \"r[0].A\" in {_json} to \"classic set - array - nested\"\nset value of json path \"r[0].B\" in {_json} to \"classic set - array - nested\"\nset value of json path \"r[1].c\" in {_json} to \"troll\"\nset value of json path \"r[1].d\" in {_json} to \"troll 2\"\nset value of json path \"r[1].e[0].x.b\" in {_json} to \"troll 3\"\nset value of json path \"r[0].X.e\" in {_json} to \"troll 3\"\n\n\n"
-      ],
-      "since": [
-        "5.0"
-      ],
-      "return type": "json path",
-      "changers": [
-        "add",
-        "remove"
-      ],
-      "patterns": [
-        "[skjson]json path %string% in %jsonelement%"
       ]
     },
     {
@@ -352,7 +355,7 @@
       ],
       "return type": "Text",
       "patterns": [
-        "[skjson][all] json [files] (from|in) (dir[ectory]|folder) %string%"
+        "[skjson] [all] json [files] (from|in) (dir[ectory]|folder) %string%"
       ]
     },
     {
@@ -369,7 +372,7 @@
       ],
       "return type": "Text",
       "patterns": [
-        "[skjson][all] keys [%string%] of %jsonelement%"
+        "[skjson] [all] keys [%string%] of %jsonelement%"
       ]
     },
     {
@@ -388,11 +391,12 @@
       "changers": [
         "add",
         "remove",
-        "remove all"
+        "remove all",
+        "reset"
       ],
       "patterns": [
-        "[skjson]json storage of id %string%",
-        "[skjson]all json storages"
+        "[skjson] json storage of id %string%",
+        "[skjson] all json storages"
       ]
     },
     {
@@ -409,7 +413,7 @@
       ],
       "return type": "Object",
       "patterns": [
-        "[skjson][the] json-(key|value)[-<(\\d+)>]"
+        "[skjson] [the] json-(key|value)[-<(\\d+)>]"
       ]
     },
     {
@@ -422,16 +426,21 @@
         "If the path is empty, it will return all values from the json."
       ],
       "examples": [
-        "    set {_json} to json from \"{test: [true, false, {A: [1,2,3]}]}\"\n\n    send value \"test::2\" of {_json}\n    send values \"test\" of {_json}\n"
+        "    set {_json} to json from \"{test: [true, false, {A: [1,2,3]}]}\"\n\n    send value \"test.2\" of {_json}\n    send values \"test\" of {_json}\n"
       ],
       "since": [
         "4.1 - API UPDATE",
         "5.0"
       ],
       "return type": "Object",
+      "changers": [
+        "delete",
+        "remove all",
+        "set"
+      ],
       "patterns": [
-        "[skjson]value [%string%] of %jsonelement%",
-        "[skjson]values [%string%] of %jsonelement%"
+        "[skjson] [json] value [%string%] of %jsonelement%",
+        "[skjson] [json] values [%string%] of %jsonelement%"
       ]
     },
     {
@@ -457,12 +466,13 @@
       "changers": [
         "add",
         "remove",
-        "remove all"
+        "remove all",
+        "reset"
       ],
       "patterns": [
-        "[skjson]json from file %strings%",
-        "[skjson]json from website %strings%",
-        "[skjson]json (from|of) %objects%"
+        "[skjson] json from file %strings%",
+        "[skjson] json from website %strings%",
+        "[skjson] json (from|of) %objects%"
       ]
     },
     {
@@ -486,7 +496,7 @@
       ],
       "return type": "request",
       "patterns": [
-        "[skjson]prepare %requestmethod% request on %string%"
+        "[skjson] prepare %requestmethod% request on %string%"
       ]
     },
     {
@@ -505,8 +515,8 @@
       ],
       "return type": "Text",
       "patterns": [
-        "[skjson]%jsonelement% as pretty[ printed]",
-        "[skjson]%jsonelement% as uncolo[u]red pretty[ printed]"
+        "[skjson] %jsonelement% as pretty[ printed]",
+        "[skjson] %jsonelement% as uncolo[u]red pretty[ printed]"
       ]
     },
     {
@@ -528,52 +538,8 @@
         "set"
       ],
       "patterns": [
-        "[the] [request] attachments of %requests%",
-        "%requests%'[s] [request] attachments"
-      ]
-    },
-    {
-      "id": "propExprContent",
-      "name": "Request content",
-      "description": [
-        "set/reset or get the current request body"
-      ],
-      "examples": [
-        "         # getting the Request content;\n         send {_request}'s content\n         send body of {_request}\n         \n         # setting the Request content;\n         set {_request}'s body to (json from \"{'Allow': false}\")\n         set body of {_request} to (json from \"{'Allow': false}\")\n         \n         # reset the body of the Request\n         reset {_request}'s body\n         reset body of {_request}\n "
-      ],
-      "since": [
-        "2.9.9-pre Api Changes"
-      ],
-      "return type": "jsonelement",
-      "changers": [
-        "reset",
-        "set"
-      ],
-      "patterns": [
-        "[the] [request] body of %requests%",
-        "%requests%'[s] [request] body"
-      ]
-    },
-    {
-      "id": "propExprHeader",
-      "name": "Request headers",
-      "description": [
-        "set or get the current request headers"
-      ],
-      "examples": [
-        "         # getting the Request headers;\n         send {_request}'s headers\n         send headers of {_request}\n         \n         # setting the Request content;\n         set {_request}'s headers to (json from \"{'Content-Type': 'application/json'}\")\n         set headers of {_request} to (json from \"{'Content-Type': 'application/json'}\")\n         \n         #or\n         set {_request}'s headers to \"Content-Type: application/json\", \"Restrict: false\"\n         set headers of {_request} to \"Content-Type: application/json\", \"Restrict: false\"\n         \n         # reset the headers of the Request\n         reset {_request}'s headers\n         reset headers of {_request}\n "
-      ],
-      "since": [
-        "2.9.9-pre Api Changes"
-      ],
-      "return type": "jsonelement",
-      "changers": [
-        "reset",
-        "set"
-      ],
-      "patterns": [
-        "[the] [request] header[s] of %requests%",
-        "%requests%'[s] [request] header[s]"
+        "[the] attachments of %requests%",
+        "%requests%'[s] attachments"
       ]
     },
     {
@@ -595,50 +561,8 @@
         "set"
       ],
       "patterns": [
-        "[the] [request] query param(s|meters) of %requests%",
-        "%requests%'[s] [request] query param(s|meters)"
-      ]
-    },
-    {
-      "id": "propExprResponseBody",
-      "name": "Response body",
-      "description": [
-        "Receive response content"
-      ],
-      "examples": [
-        "     # getting the Response body;\n     set {_response} to {_request}'s response\n      \n     send {_response}'s body\n     send body of {_response}\n "
-      ],
-      "since": [
-        "5.0"
-      ],
-      "return type": "Object",
-      "patterns": [
-        "[the] (body|content) of %responses%",
-        "%responses%'[s] (body|content)"
-      ]
-    },
-    {
-      "id": "propExprResponseHeaders",
-      "name": "Response headers",
-      "description": [
-        "Receive response headers",
-        "Returns headers from response"
-      ],
-      "examples": [
-        "     # getting the Response headers;\n     set {_response} to {_request}'s response\n      \n     send headers of {_response}\n "
-      ],
-      "since": [
-        "5.0"
-      ],
-      "return type": "jsonelement",
-      "changers": [
-        "add",
-        "remove",
-        "remove all"
-      ],
-      "patterns": [
-        "[the] header[s] of %responses%",
-        "%responses%'[s] header[s]"
+        "[the] query param(s|meters) of %requests%",
+        "%requests%'[s] query param(s|meters)"
       ]
     },
     {
@@ -690,8 +614,8 @@
       ],
       "return type": "Text",
       "patterns": [
-        "[the] status of %responses%",
-        "%responses%'[s] status"
+        "[the] status of %response%",
+        "%response%'[s] status"
       ]
     },
     {
@@ -709,8 +633,8 @@
       ],
       "return type": "integer",
       "patterns": [
-        "[the] status code of %responses%",
-        "%responses%'[s] status code"
+        "[the] status code of %response%",
+        "%response%'[s] status code"
       ]
     },
     {
@@ -733,10 +657,11 @@
         "* at the end means you want to return a skript list."
       ],
       "examples": [
-        "set {_json} to json from \"{array: [{A: 1, B: 2, C: 3, location: {}}]}\"\n\nset {_json}.array[0].\"%player's uuid%\" to player\n\n# OUTPUT\n{\n  \"array\": [\n    {\n      \"A\": 1,\n      \"B\": 2,\n      \"C\": 3,\n      \"<represent of player uuid>\": <player name>\n    }\n  ]\n}\n\nsend {_json}.array[0]* # will print 1,2,3,{}\n\n#send {_json}.array[0] # will print {A: 1, B: 2, C: 3, location: {}}\n\nset {_json}.array[0].location.loc to location(1, 2, 3) # will set location to key\n# OUTPUT\n{\n  \"array\": [\n    {\n      \"A\": 1,\n      \"B\": 2,\n      \"C\": 3,\n      \"location\": {\n        \"loc\": {\n          \"class\": \"org.bukkit.Location\",\n          \"world\": \"world\",\n          \"x\": 1.0,\n          \"y\": 2.0,\n          \"z\": 3.0,\n          \"pitch\": 0.0,\n          \"yaw\": 0.0\n        }\n      }\n    }\n  ]\n}\n\nsend {_json} as uncolored pretty printed\n"
+        "set {_json} to json from \"{}\"\n\n# SET\nset {_json}.list to \"[]\"\nset {_json}.object to \"{}\"\nset {_json}.object.key to \"value\"\nset {_json}.object.val to \"value 2\"\n\n# ADD\nadd 40 and \"K\" to {_json}.list\nadd location(0, 0, 0) and location(0, 0, 1) to {_json}.list\nadd 10 to {_json}.object\n\n# REMOVE\nremove 1 and 40 from {_json}.list\nremove \"good\" from {_json}.list\nremove \"value\" and \"value 2\" from {_json}.object\n\n# DELETE -> keys\ndelete {_json}.object\ndelete {_json}.list\ndelete {_json}.list[0]\n\n# GET\nsend {_json}.list.0 #* -> 1\nsend {_json}.list.1 #* -> 2\nsend {_json}.list.2 #* -> \"good\"\nsend {_json}.list #* -> 1, 2, \"good\"\nsend {_json}.object.key #* -> \"value\"\n\n#REMOVE ALL\nremove all 1 from {_json}.list\nremove all \"value\" from {_json}.object\n\n# RESET\nreset {_json}.object\n"
       ],
       "since": [
-        "4.5"
+        "4.5",
+        "5.1.2"
       ],
       "return type": "Object",
       "changers": [
@@ -744,11 +669,12 @@
         "delete",
         "remove",
         "remove all",
+        "reset",
         "set"
       ],
       "patterns": [
-        "[skjson]%jsonelement%.<([\\p{L}\\d_%\\[\\]*]+|\"[^\"]*\")(\\\\[\\\\]|\\\\[\\\\d+\\\\])?(\\\\.)?>",
-        "[skjson]%jsonelement%<\\[\\d+\\]>"
+        "[skjson] [literal] %jsonelement%.<([\\p{L}\\d_%\\[\\]*]+|\"[^\"]*\")(\\\\[\\\\]|\\\\[\\\\d+\\\\])?(\\\\.)?>",
+        "[skjson] [literal] %jsonelement%<\\[\\d+\\]>"
       ]
     },
     {
@@ -774,6 +700,35 @@
       ]
     },
     {
+      "id": "ExprSortJson",
+      "name": "Sort JSON in descending/ascending order by key/value",
+      "description": [
+        "Sorts the JSON element in descending/ascending order by key/value.",
+        "The JSON element can be a JSON object or an array.",
+        "The sort type can be specified as a string in the format of 'by key ascending' or 'by value descending'.",
+        "The sort type can also be specified as a SortType enum value."
+      ],
+      "examples": [
+        "{_json} in descending order by key",
+        "{_json} in ascending order by key",
+        "{_json} in descending order by value",
+        "{_json} in ascending order by value"
+      ],
+      "since": [
+        "5.1.2"
+      ],
+      "return type": "jsonelement",
+      "changers": [
+        "add",
+        "remove",
+        "remove all",
+        "reset"
+      ],
+      "patterns": [
+        "[skjson] %jsonelement% [sorted] in (ascending|descending) order by (key|value)"
+      ]
+    },
+    {
       "id": "JsonSupportElements",
       "name": "Support literals",
       "description": [
@@ -787,12 +742,12 @@
       ],
       "return type": "Object",
       "patterns": [
-        "[skjson](1st|first) (value|key) of %jsonelement%",
-        "[skjson](2nd|second) (value|key) of %jsonelement%",
-        "[skjson](3rd|third) (value|key) of %jsonelement%",
-        "[skjson]last (value|key) of %jsonelement%",
-        "[skjson]random (value|key) of %jsonelement%",
-        "[skjson]%integer%. (value|key) of %jsonelement%"
+        "[skjson] (1st|first) (value|key) of %jsonelement%",
+        "[skjson] (2nd|second) (value|key) of %jsonelement%",
+        "[skjson] (3rd|third) (value|key) of %jsonelement%",
+        "[skjson] last (value|key) of %jsonelement%",
+        "[skjson] random (value|key) of %jsonelement%",
+        "[skjson] %integer%. (value|key) of %jsonelement%"
       ]
     },
     {
@@ -839,31 +794,63 @@
       "changers": [
         "add",
         "remove",
-        "remove all"
+        "remove all",
+        "reset"
       ],
       "patterns": [
         "[the] event-(json|content)"
       ]
+    },
+    {
+      "id": "ExprSimpleBody",
+      "name": "body of request/response",
+      "description": [
+        "set/reset or get the current request body",
+        "get response body"
+      ],
+      "examples": [
+        "         Request<br />\n         # getting the Request content;\n         send {_request}'s content\n         send body of {_request}\n         \n         # setting the Request content;\n         set {_request}'s body to (json from \"{'Allow': false}\")\n         set body of {_request} to (json from \"{'Allow': false}\")\n         \n         # reset the body of the Request\n         reset {_request}'s body\n         reset body of {_request}\n          \n         Response<br />\n          # getting the Response body;\n         set {_response} to {_request}'s response\n          \n         send {_response}'s body\n         send body of {_response}\n "
+      ],
+      "since": [
+        "2.9.9-pre Api Changes",
+        "5.1"
+      ],
+      "return type": "Object",
+      "changers": [
+        "reset",
+        "set"
+      ],
+      "patterns": [
+        "[the] body of %requests/responses%",
+        "%requests/responses%'[s] body"
+      ]
+    },
+    {
+      "id": "ExprSimpleHeaders",
+      "name": "headers of request/response",
+      "description": [
+        "set or get the current request headers",
+        "get response headers"
+      ],
+      "examples": [
+        "         Request<br />\n         # getting the Request headers;\n         send {_request}'s headers\n         send headers of {_request}\n         \n         # setting the Request content;\n         set {_request}'s headers to (json from \"{'Content-Type': 'application/json'}\")\n         set headers of {_request} to (json from \"{'Content-Type': 'application/json'}\")\n         \n         #or\n         set {_request}'s headers to \"Content-Type: application/json\", \"Restrict: false\"\n         set headers of {_request} to \"Content-Type: application/json\", \"Restrict: false\"\n         \n         # reset the headers of the Request\n         reset {_request}'s headers\n         reset headers of {_request}\n          \n         Response<br />\n         # getting the Response headers;\n         set {_response} to {_request}'s response\n          \n         send headers of {_response}\n "
+      ],
+      "since": [
+        "2.9.9-pre Api Changes",
+        "5.1"
+      ],
+      "return type": "jsonelement",
+      "changers": [
+        "reset",
+        "set"
+      ],
+      "patterns": [
+        "[the] header[s] of %requests/responses%",
+        "%requests/responses%'[s] header[s]"
+      ]
     }
   ],
   "types": [
-    {
-      "id": "JsonPath",
-      "name": "json path",
-      "description": [
-        "Json path representation"
-      ],
-      "since": [
-        "4.1 - API UPDATE"
-      ],
-      "changers": [
-        "add",
-        "remove"
-      ],
-      "patterns": [
-        "jso[n] pat[h]"
-      ]
-    },
     {
       "id": "JsonElement",
       "name": "jsonelement",
@@ -876,7 +863,8 @@
       "changers": [
         "add",
         "remove",
-        "remove all"
+        "remove all",
+        "reset"
       ],
       "patterns": [
         "json[ ]element[s]"
@@ -892,7 +880,7 @@
         "2.9.9-pre API changes"
       ],
       "patterns": [
-        "request"
+        "reques[t]s"
       ]
     },
     {

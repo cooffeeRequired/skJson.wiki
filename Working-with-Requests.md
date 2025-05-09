@@ -5,7 +5,7 @@ This guide covers how to work with HTTP requests using skJson.
 ## Request Basics 📝
 
 ### Creating Requests
-```coffee
+```applescript
 # Create a GET request
 set {_request} to prepare GET request on "https://api.example.com/data"
 
@@ -19,7 +19,7 @@ set {_request} to prepare PATCH request on "https://api.example.com/patch"
 ```
 
 ### Setting Request Properties
-```coffee
+```applescript
 # Set headers
 set {_request}'s headers to "{'Content-Type': 'application/json'}"
 
@@ -36,7 +36,7 @@ set {_request}'s attachments to attachment("*/test.json")
 ## Executing Requests 🚀
 
 ### Synchronous Requests
-```coffee
+```applescript
 # Execute request and wait for response
 execute {_request}
 
@@ -45,7 +45,7 @@ set {_response} to {_request}'s response
 ```
 
 ### Asynchronous Requests
-```coffee
+```applescript
 # Execute request without blocking
 execute {_request} as non blocking
 
@@ -57,7 +57,7 @@ on http response received:
 ## Working with Responses 📥
 
 ### Accessing Response Data
-```coffee
+```applescript
 # Get response body
 set {_body} to body of {_response}
 
@@ -69,7 +69,7 @@ set {_status} to status code of {_response}
 ```
 
 ### Checking Response Status
-```coffee
+```applescript
 # Check if request was successful
 if status of {_response} is "OK":
     send "Request successful!"
@@ -78,7 +78,7 @@ else:
 ```
 
 ### Response Headers
-```coffee
+```applescript
 # Access specific header
 set {_content_type} to value "Content-Type" of headers of {_response}
 
@@ -100,7 +100,7 @@ loop values of headers of {_response}:
 ## Examples 📚
 
 ### API Integration
-```coffee
+```applescript
 # Create API request
 set {_request} to prepare GET request on "https://api.example.com/users"
 set {_request}'s headers to "{'Authorization': 'Bearer %{_token}%'}"
@@ -116,7 +116,7 @@ if status of {_response} is "OK":
 ```
 
 ### File Upload
-```coffee
+```applescript
 # Create upload request
 set {_request} to prepare POST request on "https://api.example.com/upload"
 set {_request}'s headers to "{'Content-Type': 'multipart/form-data'}"
@@ -132,7 +132,7 @@ on http response received:
 ```
 
 ### Query Parameters
-```coffee
+```applescript
 # Create request with query parameters
 set {_request} to prepare GET request on "https://api.example.com/search"
 set {_request}'s query params to "q:test", "page:1", "limit:10"
@@ -147,7 +147,7 @@ if status of {_response} is "OK":
 ## Common Issues and Solutions 🔍
 
 ### Timeout Handling
-```coffee
+```applescript
 # Set timeout in headers
 set {_request}'s headers to "{'Timeout': '5000'}"
 
@@ -157,7 +157,7 @@ if status of {_response} is "FAILED":
 ```
 
 ### Error Handling
-```coffee
+```applescript
 # Check response status code
 if status code of {_response} is 404:
     send "Resource not found!"
@@ -166,7 +166,7 @@ else if status code of {_response} is 500:
 ```
 
 ### Request Validation
-```coffee
+```applescript
 # Validate request before sending
 if {_request}'s body is set:
     execute {_request}

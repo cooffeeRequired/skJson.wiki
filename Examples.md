@@ -5,7 +5,7 @@ This guide provides comprehensive examples of using skJson in various scenarios.
 ## Basic JSON Operations 🔧
 
 ### Creating and Modifying JSON
-```coffee
+```applescript
 # Create JSON from string
 set {_json} to json from "{'name': 'John', 'age': 25}"
 
@@ -19,7 +19,7 @@ add "admin" to {_json}.roles
 ```
 
 ### Working with Arrays
-```coffee
+```applescript
 # Create array
 set {_json} to json from "{'items': ['apple', 'banana', 'orange']}"
 
@@ -37,7 +37,7 @@ set {_last} to {_json}.items[-1]
 ## File Operations 📁
 
 ### Creating and Managing Files
-```coffee
+```applescript
 # Create new file
 create json file "data.json" and write to it "{'version': '1.0'}"
 
@@ -49,7 +49,7 @@ save json storage id "my-storage"
 ```
 
 ### File Watchers
-```coffee
+```applescript
 # Set up watcher
 bind storage watcher to "my-storage"
 
@@ -62,7 +62,7 @@ on json watcher file change:
 ## Cache Management 🚀
 
 ### Virtual Storage
-```coffee
+```applescript
 # Create virtual storage
 create json virtual storage named "temp-data"
 
@@ -75,7 +75,7 @@ set {_cached} to json storage of id "temp-data"
 ```
 
 ### Cache Mapping
-```coffee
+```applescript
 # Create complex JSON
 set {_json} to json from "{'users': [{'name': 'John'}, {'name': 'Jane'}]}"
 
@@ -90,7 +90,7 @@ loop {_mapped::*}:
 ## HTTP Requests 🌐
 
 ### Basic Requests
-```coffee
+```applescript
 # Create GET request
 set {_request} to prepare GET request on "https://api.example.com/data"
 
@@ -104,7 +104,7 @@ if status of {_response} is "OK":
 ```
 
 ### Advanced Requests
-```coffee
+```applescript
 # Create POST request with headers and body
 set {_request} to prepare POST request on "https://api.example.com/create"
 set {_request}'s headers to "{'Content-Type': 'application/json'}"
@@ -122,7 +122,7 @@ on http response received:
 ## Complex Examples 📝
 
 ### User Management System
-```coffee
+```applescript
 # Create user profile
 set {_profile} to json from "{'name': '%player%', 'uuid': '%player's uuid%', 'lastLogin': '%now%'}"
 
@@ -137,7 +137,7 @@ bind storage watcher to "user-%player's uuid%"
 ```
 
 ### Configuration System
-```coffee
+```applescript
 # Create config
 set {_config} to json from "{'debug': false, 'maxPlayers': 100, 'features': ['chat', 'inventory']}"
 
@@ -166,7 +166,7 @@ on json watcher file change:
 ## Common Patterns 🔄
 
 ### Data Validation
-```coffee
+```applescript
 # Check JSON type
 if json type of {_json} is json-object:
     send "Valid JSON object"
@@ -181,7 +181,7 @@ else:
 ```
 
 ### Error Handling
-```coffee
+```applescript
 # File operations
 if json file "data.json" exists:
     set {_json} to json from file "data.json"
