@@ -21,7 +21,7 @@ set {_request} to prepare PATCH request on "https://api.example.com/patch"
 ### Setting Request Properties
 ```applescript
 # Set headers
-set {_request}'s headers to "{'Content-Type': 'application/json'}"
+set {_request}'s headers to "Content-Type: application/json"
 
 # Set query parameters
 set {_request}'s query params to "key:value", "page:1"
