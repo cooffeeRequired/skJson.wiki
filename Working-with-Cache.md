@@ -1,13 +1,18 @@
 # Working with Cache 🚀
 
-This guide explains how to work with JSON caching in skJson.
+This guide explains JSON caching and virtual storage in skJson.
+
+> **5.6.0+** adds English cache aliases. Virtual storage cannot be saved to disk — use file bind for persistence.
 
 ## Cache Basics 📚
 
 ### Creating Virtual Storage
 ```applescript
-# Create a virtual storage (in-memory)
+# Classic
 create json virtual storage named "my-virtual-storage"
+
+# English alias (5.5+)
+create a virtual json cache named "my-virtual-storage"
 ```
 
 ### Checking Cache Status
@@ -16,9 +21,16 @@ create json virtual storage named "my-virtual-storage"
 if json storage with id "my-storage" is cached:
     send "Storage is cached!"
 
+# English aliases
+if json cache "my-storage" exists:
+    send "Cache exists!"
+
 # Check if storage is being watched
 if json storage with id "my-storage" is listened:
     send "Storage is being watched!"
+
+if json cache "my-storage" is watched:
+    send "Cache is watched!"
 ```
 
 ## Cache Operations 🔧
@@ -34,11 +46,19 @@ set {_all_storages::*} to all json storages
 
 ### Saving Cache
 ```applescript
-# Save specific storage
+# Save file-backed storage (not virtual-only cache)
 save json storage id "my-storage"
 
-# Save all storages
+# Save all file-backed storages
 save all json storages
+```
+
+> [!WARNING]
+> **Virtual** cache (`create … virtual …`) lives in memory only. SkJson logs that it **cannot save** virtual storage — bind a JSON file if you need disk persistence.
+
+```applescript
+# Prefer explicit wording (Skript 2.15 — avoids clash with "save worlds")
+save json storage id "my-bound-storage"
 ```
 
 ## Cache Management 📊

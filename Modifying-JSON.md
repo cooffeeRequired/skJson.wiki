@@ -1,4 +1,41 @@
-This guide covers how to modify and manipulate JSON data in skJson.
+# Modifying JSON ✏️
+
+This guide covers how to modify JSON in skJson.
+
+> **Skript 2.15+** / skJson **5.6.0+**. See [Installation](Installation).
+
+## Merge & copy (5.5+) 🔄
+
+### Deep copy
+```applescript
+set {_original} to json from "{""count"": 1, ""nested"": {""flag"": true}}"
+set {_copy} to deep copy of {_original}
+set value "count" of {_copy} to 99
+# {_original} is unchanged
+```
+
+### Merge (shallow vs deep)
+```applescript
+set {_base} to json from "{""a"": 1, ""shared"": {""x"": 1}}"
+set {_patch} to json from "{""b"": 2, ""shared"": {""y"": 2}}"
+
+merge {_patch} into {_base}
+# shallow: replaces whole "shared" object
+
+merge {_patch} into {_base} deeply
+# deep: merges nested keys under "shared"
+```
+
+### Remove / delete path
+```applescript
+set {_json} to json from "{""a"": 1, ""nested"": {""x"": 1}}"
+remove path "nested.x" from {_json}
+delete path "a" in {_json}
+```
+
+More aliases: [English syntax aliases](English-Syntax-Aliases).
+
+---
 
 ## Basic Modifications 📝
 
@@ -93,8 +130,9 @@ reset {_json}.object
 # Access array elements
 set {_first} to {_json}.items[0]
 
-# Get array size
+# Get array size (use "json size of" on Skript 2.15+)
 set {_size} to json size of {_json}.items
+set {_rootSize} to json size of {_json}
 
 # Add multiple values
 add 1, 2 and 3 to {_json}.items

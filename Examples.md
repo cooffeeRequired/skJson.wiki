@@ -1,6 +1,30 @@
 # Examples 📚
 
-This guide provides comprehensive examples of using skJson in various scenarios.
+Practical skJson examples. For **5.6.0** / **Skript 2.15+**, see also [What's new in 5.6](Whats-New-in-5.6) and [JSON loops](JSON-Loops).
+
+## SkJson 5.6 quick recipes ⚡
+
+```applescript
+# Parse, check path, loop
+set {_json} to parse "{""users"": {""alice"": {""score"": 10}}}}" as json
+if {_json} has path "users.alice.score":
+    loop values "users" of {_json}:
+        send "user key: %json-key-1%"
+
+# Deep copy + merge configs
+set {_defaults} to json from "{""lang"": ""en"", ""volume"": 50}"
+set {_user} to deep copy of {_defaults}
+set value "volume" of {_user} to 80
+
+set {_patch} to json from "{""volume"": 100, ""extra"": true}"
+merge {_patch} into {_user} deeply
+
+# Virtual cache
+create a virtual json cache named "session-%player's uuid%"
+set json storage of id "session-%player's uuid%" to {_user}
+```
+
+---
 
 ## Basic JSON Operations 🔧
 
