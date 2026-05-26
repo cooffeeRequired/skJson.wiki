@@ -1,6 +1,17 @@
 # Working with Requests 🌐
 
-This guide covers how to work with HTTP requests using skJson.
+HTTP support in skJson (requires **Skript 2.15+**, skJson **5.6.0+**).
+
+> **5.6 HTTP improvements:** shared connection pool, configurable timeouts, true async (`as non blocking`) without blocking worker threads, and `on http response` fires on failures too.
+
+## Configuration (`plugins/SkJson/config.yml`)
+
+```yaml
+plugin:
+  max-threads: 2                      # HTTP worker threads
+  http-request-timeout-seconds: 30  # full request timeout
+  http-connect-timeout-seconds: 10    # TCP connect timeout
+```
 
 ## Request Basics 📝
 
@@ -35,24 +46,40 @@ set {_request}'s attachments to attachment("*/test.json")
 
 ## Executing Requests 🚀
 
-### Synchronous Requests
+### Blocking (synchronous) — default
+
+Runs on Skript's async thread, **waits** for the response, then continues the trigger.
+
 ```applescript
-# Execute request and wait for response
+set {_request} to prepare GET request on "https://api.example.com/data"
 execute {_request}
 
-# Get response
-set {_response} to {_request}'s response
+set {_response} to last response of {_request}
+# or: set {_response} to {_request}'s response
+
+if {_response}'s status is "OK":
+    send body of {_response}
 ```
 
-### Asynchronous Requests
+Does **not** fire `on http response` — use `last response of {_request}`.
+
+### Non-blocking (asynchronous)
+
+Returns immediately; response arrives on the **main thread** via event.
+
 ```applescript
-# Execute request without blocking
 execute {_request} as non blocking
 
-# Handle response in event
-on http response received:
-    set {_response} to event-response
+on http response:
+    if event-response's status is "OK":
+        send body of event-response
+    else:
+        send "Request failed"
 ```
+
+Aliases: `as non-blocking`, `as not blocking`.
+
+The event runs for **success and failure** (timeout, connection error, invalid request).
 
 ## Working with Responses 📥
 
