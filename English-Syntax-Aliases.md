@@ -1,6 +1,6 @@
 # English syntax aliases 🇬🇧
 
-Since **5.5** (stable in **5.6.0**), SkJson accepts more natural English patterns alongside classic syntax. Both forms compile to the same behaviour.
+Since **5.5** (stable in **5.6.0**, documented for **6.0.0**), SkJson accepts more natural English patterns alongside classic syntax. Both forms compile to the same behaviour.
 
 ---
 
@@ -112,6 +112,7 @@ set {_data} to json storage of id "player-data"
 
 ## Related pages
 
+- [What's new in 6.0](Whats-New-in-6.0)
 - [What's new in 5.6](Whats-New-in-5.6)
 - [JSON loops](JSON-Loops)
 - [Working with Cache](Working-with-Cache)

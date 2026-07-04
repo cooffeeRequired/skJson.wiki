@@ -1,8 +1,8 @@
 # Examples 📚
 
-Practical skJson examples. For **5.6.0** / **Skript 2.15+**, see also [What's new in 5.6](Whats-New-in-5.6) and [JSON loops](JSON-Loops).
+Practical skJson examples. For **6.0.0** / **Skript 2.15+**, see [What's new in 6.0](Whats-New-in-6.0) and [JSON loops](JSON-Loops).
 
-## SkJson 5.6 quick recipes ⚡
+## SkJson 6.0 quick recipes
 
 ```applescript
 # Parse, check path, loop

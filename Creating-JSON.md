@@ -2,7 +2,7 @@
 
 This guide shows how to create and read JSON with skJson.
 
-> **Requires Skript 2.15+** and skJson **5.6.0+**. See [Installation](Installation).
+> **Requires Skript 2.15+** and skJson **6.0.0+**. See [Installation](Installation).
 
 ## Basic JSON Creation 📝
 

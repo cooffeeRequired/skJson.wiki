@@ -2,7 +2,7 @@
 
 SkJson provides custom loop types so you can iterate JSON **objects** and **arrays** and read the current **key** or **value** inside the loop.
 
-> Available since **4.1**; fixed and stabilised for **Skript 2.15** in **5.6.0**.
+> Available since **4.1**; fixed and stabilised for **Skript 2.15** in **5.6.0**; unchanged in **6.0.0**.
 
 ---
 

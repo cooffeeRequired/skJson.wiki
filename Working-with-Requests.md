@@ -1,8 +1,11 @@
-# Working with Requests 🌐
+# Working with Requests
 
-HTTP support in skJson (requires **Skript 2.15+**, skJson **5.6.0+**).
+HTTP support in skJson (requires **Skript 2.15+**, skJson **6.0.0+**).
 
-> **5.6 HTTP improvements:** shared connection pool, configurable timeouts, true async (`as non blocking`) without blocking worker threads, and `on http response` fires on failures too.
+> [!NOTE]
+> **6.0 HTTP:** robust `add "key:value" to query params`, MOCK without network, HEAD empty body, shared client with configurable timeouts. **5.6:** async `as non blocking` + `on received http response` on success and failure.
+
+See [What's new in 6.0](Whats-New-in-6.0) for the full list.
 
 ## Configuration (`plugins/SkJson/config.yml`)
 
@@ -27,15 +30,25 @@ set {_request} to prepare POST request on "https://api.example.com/create"
 set {_request} to prepare PUT request on "https://api.example.com/update"
 set {_request} to prepare DELETE request on "https://api.example.com/delete"
 set {_request} to prepare PATCH request on "https://api.example.com/patch"
+set {_request} to prepare HEAD request on "https://api.example.com/status"
+set {_request} to prepare MOCK request on "https://api.example.com/get"
 ```
+
+> [!TIP]
+> **MOCK** (6.0+) returns local JSON `{"mock":true}` with status 200 — no network call. Useful for testing scripts offline.
 
 ### Setting Request Properties
 ```applescript
 # Set headers
 set {_request}'s headers to "Content-Type: application/json"
 
-# Set query parameters
-set {_request}'s query params to "key:value", "page:1"
+# Set query parameters (6.0+ recommended)
+reset query params of {_request}
+add "page:1" to query params of {_request}
+add "limit:10" to query params of {_request}
+
+# Alternative: set multiple at once (comma-separated strings)
+set query params of {_request} to "key:value", "page:1"
 
 # Set request body
 set {_request}'s body to json from "{'name': 'John'}"
@@ -158,15 +171,17 @@ on received response:
         send "File uploaded successfully!"
 ```
 
-### Query Parameters
-```applescript
-# Create request with query parameters
-set {_request} to prepare GET request on "https://api.example.com/search"
-set {_request}'s query params to "q:test", "page:1", "limit:10"
+### Query Parameters (6.0+)
 
-# Execute and handle response
+```applescript
+set {_request} to prepare GET request on "https://api.example.com/search"
+reset query params of {_request}
+add "q:test" to query params of {_request}
+add "page:1" to query params of {_request}
+add "limit:10" to query params of {_request}
+
 execute {_request}
-set {_response} to {_request}'s response
+set {_response} to last response of {_request}
 if status of {_response} is "OK":
     send body of {_response}
 ```

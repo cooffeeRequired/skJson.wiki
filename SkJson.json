@@ -1,22 +1,23 @@
 {
   "metadata": {
-    "version": "5.1.2"
+    "version": "6.0.0"
   },
   "events": [
     {
-      "id": "http_response_received",
+      "id": "*http_response_received",
       "name": "Http response received",
       "description": [
-        "will return last http response"
+        "Runs after a non-blocking HTTP request completes (`execute {_request} as non blocking`)."
       ],
       "examples": [
-        "on received response"
+        "on http response:\n    if event-response's status is \"OK\":\n        send event-response's body\n"
       ],
       "since": [
-        "5.0"
+        "5.0, 5.5"
       ],
       "patterns": [
-        "[on] [skjson] received [http] response"
+        "[on] [skjson] received [http] response",
+        "[on] [skjson] http response received"
       ],
       "event values": [
         "event-Response"
@@ -24,20 +25,22 @@
       "cancellable": false
     },
     {
-      "id": "json_watcher_save",
-      "name": "Json watcher save",
+      "id": "*json_file_change",
+      "name": "Json file change",
       "description": [
-        "will only run when the json watcher notices a change in the file"
+        "Runs when a watched JSON file or in-memory cache linked to a file is updated."
       ],
       "examples": [
-        "on json watcher file change"
+        "on json file change:\n    send changed json\n    send json file\n    send watcher uuid\n"
       ],
       "since": [
-        "2.9"
+        "2.9, 5.5"
       ],
       "patterns": [
         "[on] [skjson] [json-] watcher file change",
-        "[on] [skjson] [json-] watch save"
+        "[on] [skjson] [json-] watch save",
+        "[on] [skjson] json cache update",
+        "[on] [skjson] json file change"
       ],
       "event values": [
         "event-JsonElement",
@@ -51,86 +54,145 @@
     {
       "id": "CondJsonFileExist",
       "name": "Check if JSON file exists",
+      "description": [
+        "Checks whether a `.json` or `.jsonc` file exists at the given path."
+      ],
       "examples": [
-        "send true if json file \"...\" exists"
+        "if json file \"skjson/homes.json\" exists:\n    send true\nif file \"plugins/SkJson/skjson/homes.json\" exists as json:\n    send true\n"
+      ],
+      "since": [
+        "2.6.2"
       ],
       "patterns": [
         "[skjson] json file %string% exists",
-        "[skjson] json file %string% does(n't| not) exist"
+        "[skjson] json file %string% does(n't| not) exist",
+        "[skjson] file %string% exists as json",
+        "[skjson] file %string% does(n't| not) exist as json"
       ]
     },
     {
       "id": "CondJsonIsEmpty",
       "name": "Check if JSON is empty",
+      "description": [
+        "True when the JSON value is an empty object `{}` or an empty array `[]`."
+      ],
       "examples": [
-        "set {_json} to json from \"{}\"\nif json {_json} is empty:\n    send true\n"
+        "set {_json} to parse \"{}\" as json\nif json {_json} is empty:\n    send true\nif {_json} is empty json:\n    send true\n"
+      ],
+      "since": [
+        "2.6.2"
       ],
       "patterns": [
         "[skjson] json %jsonelement% is empty",
-        "[skjson] json %jsonelement% is(n't| not) empty"
+        "[skjson] json %jsonelement% is(n't| not) empty",
+        "[skjson] %jsonelement% is empty json",
+        "[skjson] %jsonelement% is(n't| not) empty json"
       ]
     },
     {
       "id": "CondIsCached",
       "name": "Is JSON file cached",
+      "description": [
+        "Checks whether a JSON cache id is loaded in memory.",
+        "Aliases: `json cache … exists` and `json storage with id … is cached`."
+      ],
       "examples": [
-        "send true if json storage with id \"my-json-storage\" is cached"
+        "if json cache \"homesdb\" exists:\n    send true\nif the json storage with id \"benchdb\" is cached:\n    send true\n"
       ],
       "since": [
         "4.1 - API UPDATE"
       ],
       "patterns": [
         "[skjson] [the] json storage [with [the] id] %string% is cached",
-        "[skjson] [the] json storage [with [the] id] %string% is(n't| not) cached"
+        "[skjson] [the] json storage [with [the] id] %string% is(n't| not) cached",
+        "[skjson] json cache %string% exists",
+        "[skjson] json cache %string% does(n't| not) exist"
       ]
     },
     {
       "id": "CondIsListened",
       "name": "JSON file is listened by storage watcher",
+      "description": [
+        "Checks whether a cache id has an active file watcher.",
+        "Aliases: `json cache … is watched` and `json file watcher for … is active`."
+      ],
       "examples": [
-        "send true if json storage with id \"my-json-storage\" is listened"
+        "if json cache \"homesdb\" is watched:\n    send true\nif the json storage with id \"homesdb\" is listened:\n    send true\n"
       ],
       "since": [
         "4.1 - API UPDATE"
       ],
       "patterns": [
         "[skjson] [the] json storage [with [the] id] %string% is listened",
-        "[skjson] [the] json storage [with [the] id] %string% is(n't| not) listened"
+        "[skjson] [the] json storage [with [the] id] %string% is(n't| not) listened",
+        "[skjson] json cache %string% is (being )?watched",
+        "[skjson] json cache %string% is(n't| not) (being )?watched",
+        "[skjson] json file watcher [for] %string% is active",
+        "[skjson] json file watcher [for] %string% is(n't| not) active"
       ]
     },
     {
       "id": "CondJsonHas",
       "name": "Json has value/keys",
       "description": [
-        "You can check if the inserted keys or values already in your specified json"
+        "Checks whether a JSON object or array contains the given keys or values.",
+        "Use `has key` / `has value` or the `contains` alias; prefix with `all` to require every listed item."
       ],
       "examples": [
-        "set {_json} to json from \"[1, 2, 3, 8, 'TEST']\"\nset {_json} to json from \"{A: 1, B: 2, C: 3}\"\n\nif {_json} has values 1 and 3:\n    send true\n"
+        "set {_json} to parse \"[1, 2, 3, 8, \"\"TEST\"\"]\" as json\nset {_obj} to parse \"{\"\"A\"\": 1, \"\"B\"\": 2, \"\"C\"\": 3}\" as json\n\nif {_json} has values 1 and 3:\n    send true\nif {_obj} contains key \"A\":\n    send true\n"
       ],
       "since": [
         "4.2"
       ],
       "patterns": [
         "[skjson] [json] %jsonelement% has [all] (value[s]|key[s]) %objects%",
-        "[skjson] [json] %jsonelement% does(n't| not) have [all] (value[s]|key[s]) %objects%"
+        "[skjson] [json] %jsonelement% does(n't| not) have [all] (value[s]|key[s]) %objects%",
+        "[skjson] %jsonelement% contains [all] (value[s]|key[s]) %objects%",
+        "[skjson] %jsonelement% does(n't| not) contain [all] (value[s]|key[s]) %objects%"
+      ]
+    },
+    {
+      "id": "CondJsonPathExists",
+      "name": "Json path exists",
+      "description": [
+        "Checks whether a path exists inside a JSON value without changing it.",
+        "Aliases: `contains path …` / `does not contain path …`."
+      ],
+      "examples": [
+        "set {_json} to parse \"{\"\"user\"\": {\"\"name\"\": \"\"Alex\"\"}}\" as json\nif {_json} has path \"user.name\":\n    send \"found\"\nif {_json} does not have path \"user.age\":\n    send \"missing\"\n"
+      ],
+      "since": [
+        "5.5"
+      ],
+      "patterns": [
+        "[skjson] %jsonelement% has [json] path %string%",
+        "[skjson] %jsonelement% does(n't| not) have [json] path %string%",
+        "[skjson] %jsonelement% contains [json] path %string%",
+        "[skjson] %jsonelement% does(n't| not) contain [json] path %string%"
       ]
     },
     {
       "id": "CondJsonType",
       "name": "Type of Json",
       "description": [
-        "You can get type of given Json."
+        "Checks whether a JSON value is an object, array, primitive, or null.",
+        "Patterns: `{json} is a json object` or `json type of {json} is json array`."
       ],
       "examples": [
-        "set {_json} to json from \"{data: {}}\"",
-        "if json type of {_j} is json object"
+        "set {_json} to parse \"{\\\"data\\\": {}}\" as json",
+        "if {_json} is a json object:",
+        "\tsend \"object\"",
+        "if json type of {_json} is json object:",
+        "\tsend \"object\""
       ],
       "since": [
         "2.7"
       ],
       "patterns": [
         "[skjson] json type of %jsonelement% is (json[ ](object)|json[ ](array)|json[ ](primitive)|json[ ](null))",
-        "[skjson] json type of %jsonelement% (is(n't| not)) (json[ ](object)|json[ ](array)|json[ ](primitive)|json[ ](null))"
+        "[skjson] json type of %jsonelement% (is(n't| not)) (json[ ](object)|json[ ](array)|json[ ](primitive)|json[ ](null))",
+        "[skjson] %jsonelement% is [a] json[ ](object|array|primitive|null)",
+        "[skjson] %jsonelement% is(n't| not) [a] json[ ](object|array|primitive|null)"
       ]
     }
   ],
@@ -139,46 +201,55 @@
       "id": "AEffBindFile",
       "name": "Bind JSON file as simply string id",
       "description": [
-        "Allows you create an simply string if for bound json file"
+        "Loads a JSON file into memory under the given cache id.",
+        "Optional watcher suffix keeps the cache in sync when the file changes on disk.",
+        "Patterns: `bind json file … as …`, `link json file … to cache …`, `watch json file … as cache …`."
       ],
       "examples": [
-        "bind json file \"jsons/mow.json\" as \"my-template-json-storage\"\nbind json file \"json/mow.json\" as \"my-template-json-storage\" and let bind storage watcher\n"
+        "bind json file \"skjson/homes.json\" as \"homesdb\"\nlink json file \"skjson/homes.json\" to cache \"homesdb\" and watch it\n"
       ],
       "since": [
         "2.8.0 - performance & clean"
       ],
       "patterns": [
         "[skjson] (bind|link) json file %string% as %string%",
-        "[skjson] (bind|link) json file %string% as %string% and let bind storage watcher"
+        "[skjson] (bind|link) json file %string% as %string% and let bind storage watcher",
+        "[skjson] watch json file %string% as cache %string%",
+        "[skjson] bind json file %string% to [json] cache %string%",
+        "[skjson] link json file %string% to cache %string% and watch [it]"
       ]
     },
     {
       "id": "AEffHandleWatcher",
       "name": "Cached storage watcher - un/bind from file",
       "description": [
-        "Binds or unbinds a storage watcher to a file. This is used to watch for changes in the file and update the cache accordingly."
+        "Attaches or detaches a file watcher to an already loaded cache id.",
+        "Aliases: `watch json cache …` / `stop watching json cache …`.",
+        "To bind file + watcher in one step, use the bind-file effect instead."
       ],
       "examples": [
-        "    bind storage watcher to \"player-storage\"\n    unbind storage watcher from \"player-storage\"\n"
+        "    watch json cache \"homesdb\"\n    stop watching json cache \"homesdb\"\n"
       ],
       "since": [
         "4.1 - API UPDATE"
       ],
       "patterns": [
         "[skjson] bind storage watcher to %string%",
-        "[skjson] unbind storage watcher from %string%"
+        "[skjson] unbind storage watcher from %string%",
+        "[skjson] watch json cache %string%",
+        "[skjson] stop watching json cache %string%"
       ]
     },
     {
       "id": "EffNewFile",
       "name": "Create JSON file with/out content",
       "description": [
-        "Creates a JSON file with the given name and content. If the file already exists, it will be replaced if the configuration is set to replace=true.",
-        "If the content is not provided, an empty JSON object will be created.",
-        "The configuration can be used to set the encoding and other options."
+        "Creates or overwrites a JSON file on disk.",
+        "Without content, writes an empty `{}`.",
+        "Optional configuration: `[replace=true, encoding=UTF-8]`."
       ],
       "examples": [
-        "    create json file \"content.json\"\n    create json file \"content.json\" with configuration[replace=true, encoding=UTF-8]\n    create json file \"content.json\" and write to it <any>\n    create json file \"content.json\" and write to it <any> with configuration[replace=true, encoding=UTF-8]\n"
+        "    create json file \"skjson/temp.json\"\n    create json file \"skjson/temp.json\" with configuration[replace=true, encoding=UTF-8]\n    create json file \"skjson/temp.json\" and write to it {_data} with configuration[replace=true, encoding=UTF-8]\n    write {_data} to json file \"skjson/temp.json\"\n"
       ],
       "since": [
         "2.6.2, 4.1 - API UPDATE"
@@ -186,93 +257,173 @@
       "patterns": [
         "[skjson] new json file %string%",
         "[skjson] new json file %string% with [content] %objects%",
+        "[skjson] create [a] new json file %string%",
+        "[skjson] create [a] new json file %string% with [content] %objects%",
         "[skjson] create json file %string% [with configuration<\\[\\s*((\\w+)=([\\w-]+)(?:,\\s*)?)+\\s*\\]>]",
-        "[skjson] create json file %string% and write to it %object% [with configuration<\\[\\s*((\\w+)=([\\w-]+)(?:,\\s*)?)+\\s*\\]>]"
+        "[skjson] create json file %string% and write to it %object% [with configuration<\\[\\s*((\\w+)=([\\w-]+)(?:,\\s*)?)+\\s*\\]>]",
+        "[skjson] write json to file %string%",
+        "[skjson] write %object% to json file %string% [with configuration<\\[\\s*((\\w+)=([\\w-]+)(?:,\\s*)?)+\\s*\\]>]"
+      ]
+    },
+    {
+      "id": "EffMergeJson",
+      "name": "Merge json",
+      "description": [
+        "Merges one JSON value into another in place.",
+        "Default merge replaces top-level keys; `deeply` recursively merges nested objects."
+      ],
+      "examples": [
+        "set {_base} to parse \"{\"\"a\"\": 1, \"\"nested\"\": {\"\"x\"\": 1}}\" as json\nset {_patch} to parse \"{\"\"b\"\": 2, \"\"nested\"\": {\"\"y\"\": 2}}\" as json\nmerge {_patch} into {_base} deeply\n"
+      ],
+      "since": [
+        "5.5"
+      ],
+      "patterns": [
+        "[skjson] merge %jsonelement% into %jsonelement%",
+        "[skjson] merge %jsonelement% into %jsonelement% deeply",
+        "[skjson] deeply merge %jsonelement% into %jsonelement%"
+      ]
+    },
+    {
+      "id": "EffRemoveJsonPath",
+      "name": "Remove json path",
+      "description": [
+        "Deletes the value at a JSON path.",
+        "Patterns: `remove path … from …`, `delete json path … in …`, `delete value at path … in …`."
+      ],
+      "examples": [
+        "set {_data} to parse \"{\"\"a\"\": 1, \"\"nested\"\": {\"\"x\"\": 1, \"\"y\"\": 2}}\" as json\nremove path \"nested.x\" from {_data}\ndelete json path \"a\" in {_data}\n"
+      ],
+      "since": [
+        "5.6"
+      ],
+      "patterns": [
+        "[skjson] remove [json] path %string% from %jsonelement%",
+        "[skjson] delete [json] path %string% in %jsonelement%",
+        "[skjson] delete value at path %string% in %jsonelement%"
       ]
     },
     {
       "id": "AEffSaveStorage",
       "name": "Save cached json to file",
       "description": [
-        "Saves the cached json to a file. This is used to save the cache to a file."
+        "Writes a cached JSON back to its bound file.",
+        "Virtual caches (not linked to a file) cannot be saved.",
+        "Use `save all json caches to disk` to flush every bound cache."
       ],
       "examples": [
-        "save json storage id \"my-json-storage\""
+        "save json cache \"homesdb\"\nsave all json storages to disk\n"
       ],
       "since": [
         "4.1 - API UPDATE"
       ],
       "patterns": [
-        "[skjson] save json storage [id] %string%",
-        "[skjson] save all json storages"
+        "[skjson] save [the] json cache [with] id %string%",
+        "[skjson] save json storage [with] id %string%",
+        "[skjson] save json storage id %string%",
+        "[skjson] save all json storages to disk",
+        "[skjson] save all json caches to disk"
       ]
     },
     {
       "id": "EffSendRequest",
       "name": "Send created/prepared request",
       "description": [
-        "Sends a previously created HTTP request to the specified URL",
-        "The request must be created using request creation commands (e.g. 'create request').",
-        "Supports both synchronous and asynchronous sending using the 'non' or 'not' tag."
+        "Sends a prepared HTTP request.",
+        "Blocking (default): waits on an async thread, then use `last response of {_request}`. Does not fire `on http response`.",
+        "Non-blocking (`as non blocking`): returns immediately and fires `on http response` on the main thread when the call completes (success or failure).",
+        "Timeouts are configured in plugins/SkJson/config.yml (`http-request-timeout-seconds`, `http-connect-timeout-seconds`)."
       ],
       "examples": [
         "         # blocking - synchronous\n         set {_request} to prepare GET request on \"https://dummyjson.com/products/1\"\n         set {_request}'s headers to \"{'Content-Type':'application/json'}\"\n         execute {_request}\n         \n         set {_response} to last response of {_request}\n\n         if {_response}'s status is \"OK\":\n             send \"Request was successful!\"\n             send {_response}'s body\n             send {_response}'s headers\n             send {_response}'s status code\n         else:\n             send \"Request failed!\"\n ",
-        "    # non-blocking - asynchronous\n    command /test:\n        trigger:\n            # non-blocking - asynchronous\n            set {_request} to prepare GET request on \"https://dummyjson.com/products/1\"\n            set {_request}'s headers to \"{'Content-Type':'application/json'}\"\n            execute {_request} as non blocking\n\n    on received http response:\n        if event-response's status is \"OK\":\n            send \"Request was successful!\"\n            send event-response's body\n            send event-response's headers\n            send event-response's status code\n        else:\n            send \"Request failed!\"\n"
+        "    # non-blocking - asynchronous\n    command /test:\n        trigger:\n            # non-blocking - asynchronous\n            set {_request} to prepare GET request on \"https://dummyjson.com/products/1\"\n            set {_request}'s headers to \"{'Content-Type':'application/json'}\"\n            execute {_request} as non blocking\n\n    on http response:\n        if event-response's status is \"OK\":\n            send \"Request was successful!\"\n            send event-response's body\n            send event-response's headers\n            send event-response's status code\n        else:\n            send \"Request failed!\"\n"
       ],
       "since": [
         "2.9.9-pre Api Changes",
         "5.0"
       ],
       "patterns": [
-        "[skjson] execute %request% [as [(non|not)(-| )blocking]]"
+        "[skjson] execute %request% [as [(non|not)(-| )blocking]]",
+        "[skjson] send %request% [as [(non|not)(-| )blocking]]",
+        "[skjson] run %request% [as [(non|not)(-| )blocking]]"
+      ]
+    },
+    {
+      "id": "EffSetJsonPath",
+      "name": "Set json path",
+      "description": [
+        "Writes a value at a JSON path, creating intermediate objects or arrays as needed.",
+        "Preferred syntax: `set value at path … in … to …`."
+      ],
+      "examples": [
+        "set {_data} to parse \"{\"\"user\"\": {\"\"name\"\": \"\"Alex\"\"}}\" as json\nset value at path \"user.name\" in {_data} to \"Bob\"\nset value of json path \"score\" in {_data} to 100\n"
+      ],
+      "since": [
+        "5.6"
+      ],
+      "patterns": [
+        "[skjson] set [json] [value [at]] path %string% in %jsonelement% to %objects%",
+        "[skjson] set value at path %string% in %jsonelement% to %objects%",
+        "[skjson] set value of json path %string% in %jsonelement% to %objects%"
       ]
     },
     {
       "id": "AEffUnbindFile",
       "name": "Unbind the storage for the given id",
       "description": [
-        "Unbinds the storage for the given id. This is used to unbind the storage from the file."
+        "Removes a cache id from memory and unregisters its file watcher if present.",
+        "Patterns: `unbind json storage of id …`, `unbind json cache …`, `unlink json cache …`."
       ],
       "examples": [
-        "unbind json storage of id \"my-json-storage\""
+        "unbind json cache \"my-json-storage\"\nunlink json cache \"my-json-storage\"\n"
       ],
       "since": [
         "4.1 - API UPDATE"
       ],
       "patterns": [
-        "[skjson] un(bind|link) json storage [of] id %string%"
+        "[skjson] un(bind|link) json storage [of] id %string%",
+        "[skjson] unbind json cache %string%",
+        "[skjson] unlink json cache %string%"
       ]
     },
     {
       "id": "EffVirtualStorage",
       "name": "Virtual json storage",
       "description": [
-        "Creates a virtual json storage. This is used to create a virtual json storage that can be used to store data in memory."
+        "Creates an in-memory JSON cache that is not backed by a file.",
+        "Use `save json cache …` only after binding the cache to a file.",
+        "Patterns: `create a virtual json cache named …` or `create json cache named …`."
       ],
       "examples": [
-        "    create json virtual storage named \"my-virtual-memory-storage\"\n"
+        "    create a virtual json cache named \"my-virtual-memory-storage\"\n"
       ],
       "since": [
         "2.9"
       ],
       "patterns": [
-        "[skjson] create json virtual storage named %string%"
+        "[skjson] create json virtual storage named %string%",
+        "[skjson] create [a] virtual json cache (named|called|with id) %string%",
+        "[skjson] create [a] json cache named %string%"
       ]
     },
     {
       "id": "EffMapJson",
       "name": "formatting Json to Skript list variable",
       "description": [
-        "Maps the json to a skript list variable. This is used to map the json to a skript list variable."
+        "Maps a JSON value into a Skript list variable.",
+        "Object keys become variable indices; arrays become numbered list entries.",
+        "Prefix with `async` to run the conversion off the main thread."
       ],
       "examples": [
-        "    map {_json} to {_mapped::*}\n    send {_mapped::b} to console\n"
+        "    set {_json} to parse \"{\"\"a\"\": 1, \"\"b\"\": {\"\"c\"\": 2}}\" as json\n    map {_json} to {_mapped::*}\n    send {_mapped::b} to console\n"
       ],
       "since": [
         "1.9, 2.9 - Support mapping json from functions, 4.1 performance increase"
       ],
       "patterns": [
-        "[skjson] [async] (map|copy) %jsonelement% to %objects%"
+        "[skjson] [async] (map|copy) %jsonelement% to %objects%",
+        "[skjson] [async] store json %jsonelement% in %objects%",
+        "[skjson] [async] copy json %jsonelement% to %objects%"
       ]
     }
   ],
@@ -281,11 +432,12 @@
       "id": "ExprArrayObject",
       "name": "Array/Object",
       "description": [
-        "Changer.",
-        "You can SET/ADD/REMOVE/RESET/DELETE/REMOVE_ALL"
+        "Changer for a JSON array or object at the given path.",
+        "Supports ADD, REMOVE and RESET on `json array … of …` / `json object … of …`.",
+        "For reading or setting scalar values use the path value expressions instead."
       ],
       "examples": [
-        "    set json value \"x.y\" of {_json} to 1\n    set json values \"x.y\" of {_json} to 2, 3 and 4 #-> #?throws error when single\n\n    add 10 to json array \"x.y.z[]\" of {_json}\n    add 20 and 30 and \"lol\" to json array \"x.y.z\" of {_json}\n\n    remove 10 from json array \"x.y.z\" of {_json}\n    remove \"lol\" from json array \"x.y.z\" of {_json}\n\n    delete json value \"x\" of {_json}\n    delete json values \"x.y\" of {_json} #-> #?throws error when single\n\n    set {_value} to json value \"x.y\" of {_json}\n    set {_values::*} to json values \"x.y\" of {_json}\n\n    remove all 1 from json values \"x.y\" of {_json}\n    remove all 2 and 3 from json values \"x.y\" of {_json}\n     \n    reset json array \"x.y.z\" of {_json}\n    reset json object \"x.y\" of {_json}\n"
+        "    set {_json} to parse \"{\"\"x\"\": {\"\"y\"\": {\"\"z\"\": []}}}\" as json\n\n    add 10 to json array \"x.y.z\" of {_json}\n    add 20 and 30 and \"lol\" to json array \"x.y.z\" of {_json}\n\n    remove 10 from json array \"x.y.z\" of {_json}\n    remove \"lol\" from json array \"x.y.z\" of {_json}\n\n    reset json array \"x.y.z\" of {_json}\n    reset json object \"x.y\" of {_json}\n"
       ],
       "since": [
         "5.1.2"
@@ -297,34 +449,55 @@
         "reset"
       ],
       "patterns": [
-        "[skjson] json (array|object) %string% of %jsonelement%"
+        "[skjson] json (array|object) %string% of %jsonelement%",
+        "[skjson] json (array|object) at path %string% (of|in) %jsonelement%"
       ]
     },
     {
       "id": "ExprCountElements",
       "name": "Count keys/values in the json",
       "description": [
-        "Counts the number of keys or values in the json. This is used to count the number of keys or values in the json."
+        "Returns how many times the given key or value appears anywhere in the JSON tree."
       ],
       "examples": [
-        "    set {_json} to json from \"{random: 1, key: {random: 2}}\"\n    send count of value 2 in {_json}\n"
+        "    set {_json} to parse \"{\"\"random\"\": 1, \"\"key\"\": {\"\"random\"\": 2}}\" as json\n    send the count of value 2 in {_json}\n    send the number of key \"random\" in {_json}\n"
       ],
       "since": [
         "4.1 - API UPDATE"
       ],
       "return type": "integer",
       "patterns": [
-        "[skjson] [the] count of (key[s]|value[s]) %object% in %jsonelement%"
+        "[skjson] [the] count of (key[s]|value[s]) %object% in %jsonelement%",
+        "[skjson] [the] number of (key[s]|value[s]) %object% in %jsonelement%"
+      ]
+    },
+    {
+      "id": "ExprJson",
+      "name": "ExprJson",
+      "return type": "Object",
+      "patterns": [
+        "[skjson] (indexes|indices|keys|values|entries) (of|in) [json] (array|object) %jsonelement% [at path %string%]"
+      ]
+    },
+    {
+      "id": "ExprJsonLoop",
+      "name": "ExprJsonLoop",
+      "return type": "Object",
+      "patterns": [
+        "[skjson] [the] loop-(key|val|iteration)[-%*integer%]",
+        "[skjson] [the] json loop-(key|val|iteration)[-%*integer%]"
       ]
     },
     {
       "id": "ExprFormattingJsonToVariable",
       "name": "Formatting skript variable to json",
       "description": [
-        "Formats the skript variable to json. This is used to format the skript variable to json."
+        "Converts a Skript list variable into a JSON object or array.",
+        "Nested list indices become JSON keys; deeper nesting follows SkJson variable rules.",
+        "Use `{list variable}'s formatted json` or `{list variable}'s form`."
       ],
       "examples": [
-        "    set {_test::A} to false\n    set {_test::B} to \"Raw\"\n    set {_test::B::C} to 100 // that will be ignored, because it violates the json standard\n    set {_test::B::C::*} to 1, 2, 4, false, true, \"A\" and location(0, 1, 2) and world(\"world\")\n\n    set {_json} to {_test::*}'s form\n\n    send {_json} as uncolored pretty printed\n"
+        "    set {_test::A} to false\n    set {_test::B} to \"Raw\"\n    set {_test::B::C::*} to 1, 2, 4, false, true, \"A\" and location(0, 1, 2)\n\n    set {_json} to {_test::*}'s formatted json\n    send {_json} as uncolored pretty printed\n"
       ],
       "since": [
         "4.1 - API UPDATE"
@@ -334,55 +507,62 @@
         "add",
         "remove",
         "remove all",
-        "reset"
+        "reset",
+        "set"
       ],
       "patterns": [
-        "[the] form[atted [json]] of %jsonelements%",
-        "%jsonelements%'[s] form[atted [json]]"
+        "[skjson] [the] form[atted [json]] of %jsonelements%",
+        "[skjson] %jsonelements%'[s] form[atted [json]]"
       ]
     },
     {
       "id": "ExprAllJsonFiles",
       "name": "Get all files paths in given directory",
       "description": [
-        "Returns all json files from the given directory. The directory must be a valid path."
+        "Returns every `.json` / `.jsonc` file under the given directory path."
       ],
       "examples": [
-        "all json files from dir \".\""
+        "loop all json files in \"plugins/SkJson\":\n    broadcast loop-value\n"
       ],
       "since": [
         "5.0"
       ],
-      "return type": "Text",
+      "return type": "Object",
       "patterns": [
-        "[skjson] [all] json [files] (from|in) (dir[ectory]|folder) %string%"
+        "[skjson] [all] json [files] (from|in) (dir[ectory]|folder) %string%",
+        "[skjson] json files in [the] (folder|directory) %string%",
+        "[skjson] all json files in %string%"
       ]
     },
     {
       "id": "ExprGetAllKeys",
       "name": "Get all keys from Json object",
       "description": [
-        "Returns all keys from the given json object. If the path is provided, it will return all keys from the object at that path."
+        "Returns all keys from a JSON object, optionally at a nested path."
       ],
       "examples": [
-        "set {_json} to json from \"{array: [{A: 1, B: 2, C: 3}]}\"\nsend all keys \"array::0\" of {_json}\nsend all keys of {_json} # that will return all root-keys\n"
+        "set {_json} to parse \"{\"\"array\"\": [{\"\"A\"\": 1, \"\"B\"\": 2, \"\"C\"\": 3}]}\" as json\nsend keys at path \"array.0\" in {_json}\nsend all keys of {_json}\n"
       ],
       "since": [
         "4.0.1"
       ],
       "return type": "Text",
       "patterns": [
-        "[skjson] [all] keys [%string%] of %jsonelement%"
+        "[skjson] [all] keys [%string%] of %jsonelement%",
+        "[skjson] [every|all] key[s] (at|in) [path] [%string%] (of|in) %jsonelement%",
+        "[skjson] keys (at|in) [path] [%string%] (of|in) %jsonelement%"
       ]
     },
     {
       "id": "ExprGetCacheStorage",
       "name": "Get cached json storage",
       "description": [
-        "Get cached json storage. This is used to get the cached json storage. If the id is not provided, it will return all json storages."
+        "Returns the in-memory JSON cache bound to the given id.",
+        "Aliases: `json storage of id …`, `cached json …`, `json cache …`.",
+        "Without an id, returns every loaded cache."
       ],
       "examples": [
-        "    send json storage of id \"test\"\n    send all json storages\n"
+        "    set {_data} to json storage of id \"homesdb\"\n    send json cache \"utilconfig\"\n    loop all json caches:\n        broadcast loop-value\n"
       ],
       "since": [
         "2.8.0 - performance & clean"
@@ -392,41 +572,74 @@
         "add",
         "remove",
         "remove all",
-        "reset"
+        "reset",
+        "set"
       ],
       "patterns": [
         "[skjson] json storage of id %string%",
-        "[skjson] all json storages"
+        "[skjson] cached json [with id] %string%",
+        "[skjson] json cache %string%",
+        "[skjson] all json storages",
+        "[skjson] all cached json",
+        "[skjson] all json caches"
+      ]
+    },
+    {
+      "id": "ExprJsonCopy",
+      "name": "Json deep copy",
+      "description": [
+        "Returns a deep copy of a JSON value so changes to the copy do not affect the original."
+      ],
+      "examples": [
+        "set {_original} to parse \"{\"\"count\"\": 1}\" as json\nset {_copy} to deep copy of {_original}\nset value at path \"count\" in {_copy} to 2\n"
+      ],
+      "since": [
+        "5.5"
+      ],
+      "return type": "jsonelement",
+      "changers": [
+        "add",
+        "remove",
+        "remove all",
+        "reset",
+        "set"
+      ],
+      "patterns": [
+        "[skjson] [a] deep copy of %jsonelement%",
+        "[skjson] [a] copy of %jsonelement%",
+        "[skjson] %jsonelement% (deeply )copied"
       ]
     },
     {
       "id": "JsonLoopExpression",
       "name": "Json loop",
       "description": [
-        "That will allow loop through json, and get key/index or value\n**json-value**, **json-key**\n"
+        "Inside a `loop values …` / `loop values at path … in …` section, exposes the current key or value.",
+        "Use `json-key`, `json-value`, or `json-key-2` / `json-value-2` for nested loops."
       ],
       "examples": [
-        "set {_json} to json from \"{test: [true, false, {A: [1,8,3]}]}\"\nloop values \"test::2\" of {_json}:\n    send \"&eLOOP: %json-key%: %json-value%\"\n    loop values of json-value:\n        send \"&bLOOP 2: %json-key-2%: %json-value-2%\"\n"
+        "set {_json} to parse \"{\"\"test\"\": [true, false, {\"\"A\"\": [1, 8, 3]}]}\" as json\nloop values at path \"test.2\" in {_json}:\n    send \"&eLOOP: %json-key%: %json-value%\"\n    loop values of json-value:\n        send \"&bLOOP 2: %json-key-2%: %json-value-2%\"\n"
       ],
       "since": [
         "4.1 - API UPDATE"
       ],
       "return type": "Object",
       "patterns": [
-        "[skjson] [the] json-(key|value)[-<(\\d+)>]"
+        "[skjson] [the] json-(key|value)[-<(\\d+)>]",
+        "[skjson] [the] json loop-(key|value)[-<(\\d+)>]"
       ]
     },
     {
       "id": "ExprJsonValues",
       "name": "Json values",
       "description": [
-        "Returns the value of the json at the given path. If the path is not provided, it will return all values from the json.",
-        "If the path is a number, it will return the value at that index in the array.",
-        "If the path is a string, it will return the value at that key in the object.",
-        "If the path is empty, it will return all values from the json."
+        "Reads or changes a single value or a list of values at a JSON path.",
+        "Use `value at path … in …` / `values at path … in …` for the preferred syntax.",
+        "Legacy aliases `json value`, `json values`, `path … of …` and `{json}'s value at path …` are also supported.",
+        "Without a path, `values …` returns all top-level values and can be used as a loop source."
       ],
       "examples": [
-        "    set {_json} to json from \"{test: [true, false, {A: [1,2,3]}]}\"\n\n    send value \"test.2\" of {_json}\n    send values \"test\" of {_json}\n"
+        "    set {_json} to parse \"{\"\"test\"\": [true, false, {\"\"A\"\": [1, 2, 3]}]}\" as json\n\n    send value at path \"test.2\" in {_json}\n    send values at path \"test\" in {_json}\n    loop values at path \"test\" in {_json}:\n        send \"%loop-value%\"\n"
       ],
       "since": [
         "4.1 - API UPDATE",
@@ -439,25 +652,37 @@
         "set"
       ],
       "patterns": [
-        "[skjson] [json] value [%string%] of %jsonelement%",
-        "[skjson] [json] values [%string%] of %jsonelement%"
+        "[skjson] [json] :values [%string%] of %jsonelement%",
+        "[skjson] [json] values [of] %jsonelement%",
+        "[skjson] [json] :value [%string%] of %jsonelement%",
+        "[skjson] :values at path [%string%] in %jsonelement%",
+        "[skjson] values at path [%string%] in %jsonelement%",
+        "[skjson] value at path [%string%] in %jsonelement%",
+        "[skjson] :values of path [%string%] in %jsonelement%",
+        "[skjson] values of path [%string%] in %jsonelement%",
+        "[skjson] value of path [%string%] in %jsonelement%",
+        "[skjson] path %string% of %jsonelement%",
+        "[skjson] the path %string% in %jsonelement%",
+        "[skjson] %jsonelement%'s path %string%",
+        "[skjson] %jsonelement%'s value at path %string%"
       ]
     },
     {
       "id": "ExprNewJson",
       "name": "New json element",
       "description": [
-        "Creates a new json element from any object, file or website.",
-        "This is used to create a new json element from any object, file or website."
+        "Creates a JsonElement from a string, Bukkit object, file, or URL.",
+        "Supported sources include items, locations, inventories, players, and other registered types.",
+        "Files under `~` are resolved relative to the Skript scripts folder.",
+        "Prefer `parse … as json` for JSON strings."
       ],
       "examples": [
         "on script load:",
-        "\tset {_json} to json from file \"plugins/Skript/json-storage/database.json\"",
-        "\tset {_json::*} to json from \"{'test' :true}\", \"B\"",
-        "\tset {_json} to json from diamond tools",
+        "\tset {_json} to json from file \"plugins/SkJson/skjson/homes.json\"",
+        "\tset {_json} to parse \"{\\\"test\\\": true}\" as json",
         "\tset {_json} to json from player's location",
         "\tset {_json} to json from player's inventory",
-        "\tset {_json} to json from website file \"https://json.org/sample.json\""
+        "\tset {_json} to json from url \"https://json.org/sample.json\""
       ],
       "since": [
         "4.1 - API UPDATE"
@@ -467,28 +692,33 @@
         "add",
         "remove",
         "remove all",
-        "reset"
+        "reset",
+        "set"
       ],
       "patterns": [
         "[skjson] json from file %strings%",
-        "[skjson] json from website %strings%",
-        "[skjson] json (from|of) %objects%"
+        "[skjson] json (loaded|read) from [the] file[s] %strings%",
+        "[skjson] load json from file %strings%",
+        "[skjson] json from [the] (website|url) %strings%",
+        "[skjson] json from url %strings%",
+        "[skjson] fetch json from [url] %strings%",
+        "[skjson] json (from|of) %objects%",
+        "[skjson] parse %objects% as json",
+        "[skjson] json (parsed|created) from %objects%"
       ]
     },
     {
       "id": "ExprSimpleRequest",
       "name": "Prepare Web requests",
       "description": [
-        "allowed methods are [GET, POST, PUT, HEAD, MOCK, DELETE, PATCH]",
-        "allowed value type of content is Json or stringify json (Json as String) e.g. \"{\"\"Test\"\": true}\"",
-        "allowed value type of header is Json or (Pairs e.g. \"Content-Type: application/Json\", \"Allow: restrict\")",
-        "",
-        "You can execute the request by 'send prepared {_request}', otherwise the request will be not sent, but the request will be still stored",
-        "And you can get response status/content/headers like in the examples"
+        "Creates a Request object for the given HTTP method and URL.",
+        "Allowed methods: GET, POST, PUT, HEAD, MOCK, DELETE, PATCH.",
+        "Configure body, headers, query params and attachments before calling `execute {_request}`.",
+        "Blocking responses are read with `last response of {_request}`; non-blocking calls fire `on http response`."
       ],
       "examples": [
         "         # blocking - synchronous\n         set {_request} to prepare GET request on \"https://dummyjson.com/products/1\"\n         set {_request}'s headers to \"{'Content-Type':'application/json'}\"\n         execute {_request}\n         \n         set {_response} to last response of {_request}\n\n         if {_response}'s status is \"OK\":\n             send \"Request was successful!\"\n             send {_response}'s body\n             send {_response}'s headers\n             send {_response}'s status code\n         else:\n             send \"Request failed!\"\n ",
-        "    # non-blocking - asynchronous\n    command /test:\n        trigger:\n            # non-blocking - asynchronous\n            set {_request} to prepare GET request on \"https://dummyjson.com/products/1\"\n            set {_request}'s headers to \"{'Content-Type':'application/json'}\"\n            execute {_request} as non blocking\n\n    on received http response:\n        if event-response's status is \"OK\":\n            send \"Request was successful!\"\n            send event-response's body\n            send event-response's headers\n            send event-response's status code\n        else:\n            send \"Request failed!\"\n"
+        "    # non-blocking - asynchronous\n    command /test:\n        trigger:\n            # non-blocking - asynchronous\n            set {_request} to prepare GET request on \"https://dummyjson.com/products/1\"\n            set {_request}'s headers to \"{'Content-Type':'application/json'}\"\n            execute {_request} as non blocking\n\n    on http response:\n        if event-response's status is \"OK\":\n            send \"Request was successful!\"\n            send event-response's body\n            send event-response's headers\n            send event-response's status code\n        else:\n            send \"Request failed!\"\n"
       ],
       "since": [
         "2.9.9-pre API changes",
@@ -496,19 +726,23 @@
       ],
       "return type": "request",
       "patterns": [
-        "[skjson] prepare %requestmethod% request on %string%"
+        "[skjson] prepare %requestmethod% request on %string%",
+        "[skjson] prepare [a] %requestmethod% request [to [url]] %string%",
+        "[skjson] create [a] %requestmethod% request [for [url]] %string%"
       ]
     },
     {
       "id": "ExprPrettyPrint",
       "name": "Pretty print",
       "description": [
-        "Allows you print out the json with formatted format, 4 tab padding and colored for some elements"
+        "Formats JSON for chat or console output.",
+        "Modes: colored pretty print (default), uncolored pretty print, and compact/minified JSON."
       ],
       "examples": [
-        "set {_json} to json from \"{'test': 'skJson', 'Object' : {'new': 'data'}}\"",
-        "send {_json} as pretty print",
-        "send {_json} as uncolored pretty print"
+        "set {_json} to parse \"{\\\"test\\\": \\\"skJson\\\", \\\"Object\\\" : {\\\"new\\\": \\\"data\\\"}}\" as json",
+        "send {_json} as pretty printed",
+        "send {_json} as formatted json",
+        "send {_json} as compact json"
       ],
       "since": [
         "2.9"
@@ -516,14 +750,20 @@
       "return type": "Text",
       "patterns": [
         "[skjson] %jsonelement% as pretty[ printed]",
-        "[skjson] %jsonelement% as uncolo[u]red pretty[ printed]"
+        "[skjson] %jsonelement% as (pretty[ printed]|formatted) json",
+        "[skjson] %jsonelement% as uncolo[u]red pretty[ printed]",
+        "[skjson] %jsonelement% as unformatted pretty[ printed]",
+        "[skjson] %jsonelement% as (compact|minified) json",
+        "[skjson] %jsonelement% as compact json"
       ]
     },
     {
       "id": "propExprAttachment",
       "name": "Request attachment/s",
       "description": [
-        "set/add/reset or get the current request attachment"
+        "Gets, sets, adds, or resets multipart attachments on a POST request.",
+        "Use the `attachment(path)` function; paths starting with `*/` resolve from the Skript scripts folder.",
+        "Attachments are only allowed for POST requests."
       ],
       "examples": [
         "         # getting the Request attachment;\n         send {_request}'s attachments\n         send attachments of {_request}\n         \n         # setting the Request attachment;\n         set {_request}'s attachments to attachment(\"*/test.sk\") and attachment(\"*/raw.json\")\n         set attachments of {_request} to attachment(\"*/test.sk\") and attachment(\"*/raw.json\")\n         \n         # add the attachment to the Request attachments\n         add attachment(\"*/SkJson.json\") to {_request}'s attachments\n         add attachment(\"*/SkJson.json\") to attachments of {_request}\n         \n         # reset the attachments of the Request\n         reset {_request}'s attachments\n         reset attachments of {_request}\n "
@@ -538,21 +778,23 @@
         "set"
       ],
       "patterns": [
-        "[the] attachments of %requests%",
-        "%requests%'[s] attachments"
+        "[skjson] [the] attachments of %requests%",
+        "[skjson] %requests%'[s] attachments"
       ]
     },
     {
       "id": "propExprQueryParams",
       "name": "Request query params",
       "description": [
-        "set/add/reset or get the current request query params"
+        "Gets, sets, adds, or resets URL query parameters on a prepared request.",
+        "Pairs use the `key:value` format. Since 6.0, prefer `add \"key:value\" to query params of {_req}` for multiple parameters; values may contain colons."
       ],
       "examples": [
-        "     # getting the Request query params;\n     send {_request}'s query params\n     send query params of {_request}\n     \n     # setting the Request query params;\n     set {_request}'s query params to \"key:value\", \"key1:value1\"\n     set query params of {_request} to \"key:value\", \"key1:value1\"\n     \n     # adding the query param to the URL\n     \n     # reset the query params of the Request\n     reset {_request}'s query params\n     reset query params of {_request}\n "
+        "reset query params of {_request}\nadd \"skjson:demo\" to query params of {_request}\nadd \"probe:1\" to query params of {_request}\nset query params of {_request} to \"key:value\", \"key1:value1\"\n"
       ],
       "since": [
-        "3.0.2"
+        "3.0.2",
+        "6.0"
       ],
       "return type": "jsonelement",
       "changers": [
@@ -561,33 +803,18 @@
         "set"
       ],
       "patterns": [
-        "[the] query param(s|meters) of %requests%",
-        "%requests%'[s] query param(s|meters)"
-      ]
-    },
-    {
-      "id": "ExprEvtResponse",
-      "name": "Response of http request [non blocking]",
-      "description": [
-        "Represent response of http request",
-        "You can get those values (status, status code, body, headers)"
-      ],
-      "since": [
-        "5.0"
-      ],
-      "return type": "response",
-      "patterns": [
-        "[the] event-response"
+        "[skjson] [the] query param(s|meters) of %requests%",
+        "[skjson] %requests%'[s] query param(s|meters)"
       ]
     },
     {
       "id": "propExprResponse",
       "name": "Response of request [sync]",
       "description": [
-        "Get last response from request"
+        "Returns the last blocking response stored on the request after `execute {_request}`."
       ],
       "examples": [
-        "send response of {_request}"
+        "send last response of {_request}"
       ],
       "since": [
         "2.9.9-pre Api Changes",
@@ -595,69 +822,59 @@
       ],
       "return type": "response",
       "patterns": [
-        "[the] [last] response of %requests%",
-        "%requests%'[s] [last] response"
+        "[skjson] [the] [last] response of %requests%",
+        "[skjson] %requests%'[s] [last] response"
       ]
     },
     {
       "id": "propExprResponseStatus",
       "name": "Response status",
       "description": [
-        "Receive response status",
-        "That could be OK, UNKNOWN or FAILED"
+        "Returns the logical request status: OK, UNKNOWN, or FAILED."
       ],
       "examples": [
-        "     # getting the Response status;\n     set {_response} to {_request}'s response\n      \n     if {_response}'s status is \"OK\":\n         send body of {_response}\n "
+        "     set {_response} to last response of {_request}\n     if {_response}'s status is \"OK\":\n         send body of {_response}\n "
       ],
       "since": [
         "5.0"
       ],
       "return type": "Text",
       "patterns": [
-        "[the] status of %response%",
-        "%response%'[s] status"
+        "[skjson] [the] status of %response%",
+        "[skjson] %response%'[s] status"
       ]
     },
     {
       "id": "propExprResponseStatusCode",
       "name": "Response status code",
       "description": [
-        "Receive response status code",
-        "That could be anything from 100 to 504"
+        "Returns the HTTP status code (100–599) from a response."
       ],
       "examples": [
-        "     # getting the Response status code;\n     set {_response} to {_request}'s response\n      \n     send status code of {_response}\n "
+        "     set {_response} to last response of {_request}\n     send status code of {_response}\n     send {_response}'s status code\n "
       ],
       "since": [
         "5.0"
       ],
       "return type": "integer",
       "patterns": [
-        "[the] status code of %response%",
-        "%response%'[s] status code"
+        "[skjson] [the] status code of %response%",
+        "[skjson] %response%'[s] status code"
       ]
     },
     {
       "id": "ExprStrictLiteralJson",
       "name": "Simple json literal",
       "description": [
-        "Explanatory notes",
-        "* - This expression is used to get a values (list) from a json object|array.",
-        "  - Need to be at the end of the path.",
-        "",
-        "",
-        "This syntax is a simplification for json path, and shortening the notation and getting closer to the form (jq or other popular tools)",
-        "**RECOMMENDATION**: Use this syntax exclusively for paths that are a maximum of 2 keys deep. - for Creating",
-        "- Use rather value/key path expression",
-        "Can handle strict (get/set/remove)",
-        "all variables or expressions must be in “% ... %”",
-        "This syntax is strictly limited to its intended use; it does allow other expressions or variables to be used.",
-        "**RECOMMENDATION**: Use this syntax exclusively for paths that are a maximum of 2 keys deep.",
-        "Can handle strict (get/set/remove)",
-        "* at the end means you want to return a skript list."
+        "Dot-path shorthand for reading and changing JSON, similar to jq-style access.",
+        "Syntax: `{json}.key`, `{json}.key.subkey`, `{json}.list[0]`.",
+        "A trailing `*` on the path returns a Skript list of all values at that node.",
+        "Supports get, set, add, remove, remove all, delete and reset.",
+        "Recommended for shallow paths (about two keys deep); use `value at path … in …` for deeper trees.",
+        "Dynamic path segments can use `%variable%` inside the literal path."
       ],
       "examples": [
-        "set {_json} to json from \"{}\"\n\n# SET\nset {_json}.list to \"[]\"\nset {_json}.object to \"{}\"\nset {_json}.object.key to \"value\"\nset {_json}.object.val to \"value 2\"\n\n# ADD\nadd 40 and \"K\" to {_json}.list\nadd location(0, 0, 0) and location(0, 0, 1) to {_json}.list\nadd 10 to {_json}.object\n\n# REMOVE\nremove 1 and 40 from {_json}.list\nremove \"good\" from {_json}.list\nremove \"value\" and \"value 2\" from {_json}.object\n\n# DELETE -> keys\ndelete {_json}.object\ndelete {_json}.list\ndelete {_json}.list[0]\n\n# GET\nsend {_json}.list.0 #* -> 1\nsend {_json}.list.1 #* -> 2\nsend {_json}.list.2 #* -> \"good\"\nsend {_json}.list #* -> 1, 2, \"good\"\nsend {_json}.object.key #* -> \"value\"\n\n#REMOVE ALL\nremove all 1 from {_json}.list\nremove all \"value\" from {_json}.object\n\n# RESET\nreset {_json}.object\n"
+        "set {_json} to parse \"{}\" as json\n\n# SET\nset {_json}.list to \"[]\"\nset {_json}.object to \"{}\"\nset {_json}.object.key to \"value\"\nset {_json}.object.val to \"value 2\"\n\n# ADD\nadd 40 and \"K\" to {_json}.list\nadd location(0, 0, 0) and location(0, 0, 1) to {_json}.list\nadd 10 to {_json}.object\n\n# REMOVE\nremove 1 and 40 from {_json}.list\nremove \"good\" from {_json}.list\nremove \"value\" and \"value 2\" from {_json}.object\n\n# DELETE -> keys\ndelete {_json}.object\ndelete {_json}.list\ndelete {_json}.list[0]\n\n# GET\nsend {_json}.list.0 #* -> 1\nsend {_json}.list.1 #* -> 2\nsend {_json}.list.2 #* -> \"good\"\nsend {_json}.list #* -> 1, 2, \"good\"\nsend {_json}.object.key #* -> \"value\"\n\n#REMOVE ALL\nremove all 1 from {_json}.list\nremove all \"value\" from {_json}.object\n\n# RESET\nreset {_json}.object\n"
       ],
       "since": [
         "4.5",
@@ -687,32 +904,30 @@
         "If the json is an array, it will return the number of elements."
       ],
       "examples": [
-        "set {_json} to json from \"{'sample': {}, 'second': []}\"",
-        "send {_json} is bigger than 1."
+        "set {_json} to parse \"{\\\"sample\\\": {}, \\\"second\\\": []}\" as json",
+        "send json size of {_json}",
+        "if json size of {_json} is 2:",
+        "\tsend \"two top-level keys\""
       ],
       "since": [
         "4.1 - API UPDATE"
       ],
       "return type": "integer",
       "patterns": [
-        "[the] json size of %jsonelements%",
-        "%jsonelements%'[s] json size"
+        "[skjson] [the] json size of %jsonelements%",
+        "[skjson] %jsonelements%'[s] json size"
       ]
     },
     {
       "id": "ExprSortJson",
       "name": "Sort JSON in descending/ascending order by key/value",
       "description": [
-        "Sorts the JSON element in descending/ascending order by key/value.",
-        "The JSON element can be a JSON object or an array.",
-        "The sort type can be specified as a string in the format of 'by key ascending' or 'by value descending'.",
-        "The sort type can also be specified as a SortType enum value."
+        "Returns a sorted copy of a JSON object or array.",
+        "Sort by key or value in ascending or descending order."
       ],
       "examples": [
-        "{_json} in descending order by key",
-        "{_json} in ascending order by key",
-        "{_json} in descending order by value",
-        "{_json} in ascending order by value"
+        "set {_sorted} to {_json} sorted in ascending order by key",
+        "set {_sorted} to {_json} sorted in descending order by value"
       ],
       "since": [
         "5.1.2"
@@ -722,20 +937,23 @@
         "add",
         "remove",
         "remove all",
-        "reset"
+        "reset",
+        "set"
       ],
       "patterns": [
-        "[skjson] %jsonelement% [sorted] in (ascending|descending) order by (key|value)"
+        "[skjson] %jsonelement% [sorted] in (ascending|descending) order by (key|value)",
+        "[skjson] %jsonelement% sorted by (key|value) in (ascending|descending) order"
       ]
     },
     {
       "id": "JsonSupportElements",
       "name": "Support literals",
       "description": [
-        "Returns the first, second, third, last, random or custom value of the json. This is used to get the first, second, third, last, random or custom value of the json."
+        "Returns the first, second, third, last, random, or Nth key/value of a JSON object or array.",
+        "Useful for quick access without writing a full path."
       ],
       "examples": [
-        "set {_json} to json from \"[1, 2, 3, 8, 'TEST']\"\n\nsend 1st value of {_json}\nsend 2nd value of {_json}\nsend last value of {_json}\nsend random value of {_json}\nsend 4. value of {_json}\n"
+        "set {_json} to parse \"[1, 2, 3, 8, \"\"TEST\"\"]\" as json\n\nsend 1st value of {_json}\nsend 2nd value of {_json}\nsend last value of {_json}\nsend random value of {_json}\nsend 4. value of {_json}\n"
       ],
       "since": [
         "4.1 - API UPDATE"
@@ -751,65 +969,14 @@
       ]
     },
     {
-      "id": "ExprEvtFile",
-      "name": "Watcher event value-expression File",
-      "description": [
-        "value-expression for getting file/link from current watcher event",
-        "Returns path of changed|watched file"
-      ],
-      "since": [
-        "2.9"
-      ],
-      "return type": "Object",
-      "patterns": [
-        "[the] event-(file|link)"
-      ]
-    },
-    {
-      "id": "ExprEvtUUID",
-      "name": "Watcher event value-expression UUID",
-      "description": [
-        "value-expression for getting uuid from current watcher event",
-        "Returns the uuid of the watcher"
-      ],
-      "since": [
-        "2.9"
-      ],
-      "return type": "UUID",
-      "patterns": [
-        "[the] event-(uuid|id)"
-      ]
-    },
-    {
-      "id": "ExprEvtJson",
-      "name": "Watcher event value-expression json content",
-      "description": [
-        "value-expression for getting json content from current watcher event",
-        "Returns json element (content) of the watched|changed file"
-      ],
-      "since": [
-        "5.0"
-      ],
-      "return type": "jsonelement",
-      "changers": [
-        "add",
-        "remove",
-        "remove all",
-        "reset"
-      ],
-      "patterns": [
-        "[the] event-(json|content)"
-      ]
-    },
-    {
       "id": "ExprSimpleBody",
       "name": "body of request/response",
       "description": [
-        "set/reset or get the current request body",
-        "get response body"
+        "Gets, sets, or resets the request body (JSON or string).",
+        "Response bodies are read-only."
       ],
       "examples": [
-        "         Request<br />\n         # getting the Request content;\n         send {_request}'s content\n         send body of {_request}\n         \n         # setting the Request content;\n         set {_request}'s body to (json from \"{'Allow': false}\")\n         set body of {_request} to (json from \"{'Allow': false}\")\n         \n         # reset the body of the Request\n         reset {_request}'s body\n         reset body of {_request}\n          \n         Response<br />\n          # getting the Response body;\n         set {_response} to {_request}'s response\n          \n         send {_response}'s body\n         send body of {_response}\n "
+        "         Request<br />\n         send body of {_request}\n         send {_request}'s body\n         \n         set body of {_request} to parse \"{\"\"Allow\"\": false}\" as json\n         set {_request}'s body to parse \"{\"\"Allow\"\": false}\" as json\n         \n         reset body of {_request}\n         reset {_request}'s body\n          \n         Response<br />\n         set {_response} to last response of {_request}\n         send body of {_response}\n         send {_response}'s body\n "
       ],
       "since": [
         "2.9.9-pre Api Changes",
@@ -821,19 +988,19 @@
         "set"
       ],
       "patterns": [
-        "[the] body of %requests/responses%",
-        "%requests/responses%'[s] body"
+        "[skjson] [the] body of %requests/responses%",
+        "[skjson] %requests/responses%'[s] body"
       ]
     },
     {
       "id": "ExprSimpleHeaders",
       "name": "headers of request/response",
       "description": [
-        "set or get the current request headers",
-        "get response headers"
+        "Gets, sets, or resets request headers as JSON or `Key: value` pairs.",
+        "Response headers are read-only and returned as JSON."
       ],
       "examples": [
-        "         Request<br />\n         # getting the Request headers;\n         send {_request}'s headers\n         send headers of {_request}\n         \n         # setting the Request content;\n         set {_request}'s headers to (json from \"{'Content-Type': 'application/json'}\")\n         set headers of {_request} to (json from \"{'Content-Type': 'application/json'}\")\n         \n         #or\n         set {_request}'s headers to \"Content-Type: application/json\", \"Restrict: false\"\n         set headers of {_request} to \"Content-Type: application/json\", \"Restrict: false\"\n         \n         # reset the headers of the Request\n         reset {_request}'s headers\n         reset headers of {_request}\n          \n         Response<br />\n         # getting the Response headers;\n         set {_response} to {_request}'s response\n          \n         send headers of {_response}\n "
+        "         Request<br />\n         send headers of {_request}\n         send {_request}'s headers\n         \n         set headers of {_request} to parse \"{\"\"Content-Type\"\": \"\"application/json\"\"}\" as json\n         set {_request}'s headers to parse \"{\"\"Content-Type\"\": \"\"application/json\"\"}\" as json\n         \n         set headers of {_request} to \"Content-Type: application/json\", \"Restrict: false\"\n         reset headers of {_request}\n          \n         Response<br />\n         set {_response} to last response of {_request}\n         send headers of {_response}\n "
       ],
       "since": [
         "2.9.9-pre Api Changes",
@@ -845,8 +1012,8 @@
         "set"
       ],
       "patterns": [
-        "[the] header[s] of %requests/responses%",
-        "%requests/responses%'[s] header[s]"
+        "[skjson] [the] header[s] of %requests/responses%",
+        "[skjson] %requests/responses%'[s] header[s]"
       ]
     }
   ],
@@ -855,7 +1022,7 @@
       "id": "JsonElement",
       "name": "jsonelement",
       "description": [
-        "Json element representation"
+        "JSON value (object, array, primitive, or null) used throughout SkJson syntax."
       ],
       "since": [
         "2.9, 4.1 - change"
@@ -864,7 +1031,8 @@
         "add",
         "remove",
         "remove all",
-        "reset"
+        "reset",
+        "set"
       ],
       "patterns": [
         "json[ ]element[s]"
@@ -874,7 +1042,7 @@
       "id": "Request",
       "name": "request",
       "description": [
-        "Representation instance of Request"
+        "Prepared HTTP request; configure body, headers, query params and attachments before executing."
       ],
       "since": [
         "2.9.9-pre API changes"
@@ -887,32 +1055,13 @@
       "id": "Response",
       "name": "response",
       "description": [
-        "Representation instance of Response"
+        "HTTP response with status, status code, headers and body."
       ],
       "since": [
         "5.0"
       ],
       "patterns": [
         "respons[e]s"
-      ]
-    }
-  ],
-  "functions": [
-    {
-      "id": "function_attachment",
-      "name": "attachment",
-      "description": [
-        "Create new Attachment for the web request from path to file, when the file starts with */ the file will be found automatically."
-      ],
-      "examples": [
-        "attachment(\"*/test.json\") and attachment(\"*/config.sk\")"
-      ],
-      "since": [
-        "2.9.9 API Changes"
-      ],
-      "return type": "Object",
-      "patterns": [
-        "attachment(object: string)"
       ]
     }
   ]

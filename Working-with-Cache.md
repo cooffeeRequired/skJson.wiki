@@ -2,7 +2,7 @@
 
 This guide explains JSON caching and virtual storage in skJson.
 
-> **5.6.0+** adds English cache aliases. Virtual storage cannot be saved to disk — use file bind for persistence.
+> **6.0.0+** adds English cache aliases. Virtual storage cannot be saved to disk — use file bind for persistence.
 
 ## Cache Basics 📚
 

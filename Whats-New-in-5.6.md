@@ -1,4 +1,6 @@
-# What's new in 5.6 🎉
+# What's new in 5.6
+
+> **Newer release:** [What's new in 6.0](Whats-New-in-6.0) — current stable **6.0.0**.
 
 **Release:** [5.6.0 on GitHub](https://github.com/cooffeeRequired/skJson/releases/tag/5.6.0)
 

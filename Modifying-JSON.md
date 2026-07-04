@@ -2,9 +2,21 @@
 
 This guide covers how to modify JSON in skJson.
 
-> **Skript 2.15+** / skJson **5.6.0+**. See [Installation](Installation).
+> **Skript 2.15+** / skJson **6.0.0+**. See [Installation](Installation).
 
-## Merge & copy (5.5+) 🔄
+## Path write effect (6.0)
+
+Preferred syntax for nested updates:
+
+```applescript
+set {_data} to parse "{""user"": {""name"": ""Alex""}}" as json
+set value at path "user.name" in {_data} to "Bob"
+set value of json path "score" in {_data} to 100
+```
+
+Uses a dedicated effect — faster than indirect setters in hot loops. See [What's new in 6.0](Whats-New-in-6.0).
+
+## Merge & copy (5.5+)
 
 ### Deep copy
 ```applescript
